@@ -1,0 +1,143 @@
+{
+ "_format": "Chaque ligne = une phrase dite d'un trait. [dit|affiché] : la voix lit la partie gauche, le sous-titre montre la droite. *mot* : mot mis en couleur. 'p' = silence en secondes après la phrase.",
+ "nuage": {
+  "titre": "Ce nuage pèse 500 tonnes",
+  "lignes": [
+   {"id": "h1", "t": "Regardez ce nuage. Il a l'air léger, non ?", "p": 0.25},
+   {"id": "h2", "t": "Il pèse [cinq cents|500] *tonnes* !", "p": 0.3},
+   {"id": "h3", "t": "C'est le poids de [cent|100] *éléphants*, juste au-dessus de votre tête.", "p": 0.2},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "Faisons le calcul.", "p": 0.1},
+   {"id": "a2", "t": "Un cumulus, le petit nuage des beaux jours, mesure environ [un kilomètre|1 km] de large, de long, et de haut.", "p": 0.15},
+   {"id": "a3", "t": "Dans chaque mètre cube, il y a à peine un demi-gramme d'eau. Presque *rien*.", "p": 0.15},
+   {"id": "a4", "t": "Sauf qu'il y a un *milliard* de mètres cubes. Et ça fait [cinq cents|500] tonnes d'eau.", "p": 0.35},
+   {"id": "a5", "t": "Et encore, c'est un *petit* nuage. Un gros nuage d'orage peut en porter jusqu'à un *million* !", "p": 0.35},
+   {"id": "b1", "t": "Mais alors, pourquoi il ne nous tombe pas sur la *tête* ?", "p": 0.25},
+   {"id": "b2", "t": "Parce que cette eau est découpée en gouttelettes *minuscules*, bien plus fines qu'un cheveu.", "p": 0.12},
+   {"id": "b3", "t": "Elles tombent si lentement qu'un simple courant d'air *chaud* les fait remonter.", "p": 0.3},
+   {"id": "c1", "t": "Pour fabriquer une seule goutte de pluie, il faut réunir environ un *million* de gouttelettes.", "p": 0.2},
+   {"id": "c2", "t": "Et une grosse goutte ne ressemble pas du tout à *ça*.", "p": 0.2},
+   {"id": "c3", "t": "Selon la NASA, l'air l'aplatit par en dessous, et elle prend la forme", "p": 0.35},
+   {"id": "c4", "t": "d'un *pain à burger* !", "p": 0.4},
+   {"id": "d1", "t": "Donc la prochaine fois qu'il pleut, souvenez-vous :", "p": 0.1},
+   {"id": "d2", "t": "ce sont des millions de petits *burgers*, lâchés par un troupeau d'éléphants *volants*.", "p": 0.3},
+   {"id": "cta", "t": "*Abonnez-vous*. Et maintenant, levez les yeux.", "p": 0.35}
+  ]
+ },
+ "pieuvre": {
+  "titre": "3 cœurs, le sang bleu, et une évasion",
+  "lignes": [
+   {"id": "h1", "t": "Cet animal a trois *cœurs*, le sang *bleu*, et c'est un as de l'*évasion*.", "p": 0.25},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "La *pieuvre* est sans doute la créature la plus extraterrestre de notre planète.", "p": 0.2},
+   {"id": "a2", "t": "Deux de ses cœurs alimentent les *branchies*. Le troisième s'occupe du reste du corps.", "p": 0.15},
+   {"id": "a3", "t": "Et quand elle nage, ce troisième cœur *s'arrête* !", "p": 0.4},
+   {"id": "a4", "t": "Voilà sans doute pourquoi elle préfère *marcher*.", "p": 0.3},
+   {"id": "b1", "t": "Son sang est bleu, parce qu'il transporte l'oxygène avec du *cuivre*. Nous, c'est avec du fer.", "p": 0.3},
+   {"id": "b2", "t": "Elle a [cinq cents millions|500 millions] de neurones. Et la plupart ne sont pas dans sa tête.", "p": 0.2},
+   {"id": "b3", "t": "Ils sont dans ses *bras* !", "p": 0.2},
+   {"id": "b4", "t": "Résultat : chaque bras *goûte* ce qu'il touche, et réagit presque tout seul.", "p": 0.3},
+   {"id": "c1", "t": "Elle change de couleur en moins d'une *seconde*.", "p": 0.15},
+   {"id": "c2", "t": "Alors que ses yeux, eux, ne voient probablement pas les *couleurs* !", "p": 0.35},
+   {"id": "d1", "t": "Et l'évasion, alors ?", "p": 0.15},
+   {"id": "d1b", "t": "Son corps n'a pas un seul *os*. Elle se faufile dans des trous plus petits que sa *tête*.", "p": 0.25},
+   {"id": "d2", "t": "En [deux mille seize|2016], en Nouvelle-Zélande, une pieuvre nommée *[Innky|Inky]* trouve le couvercle de son aquarium mal fermé.", "p": 0.2},
+   {"id": "d3", "t": "Elle sort. Traverse la pièce. Se glisse dans un tuyau de [cinquante|50] mètres,", "p": 0.15},
+   {"id": "d4", "t": "et rejoint l'*océan*.", "p": 0.3},
+   {"id": "d5", "t": "On ne l'a *jamais* revue.", "p": 0.4},
+   {"id": "cta", "t": "Laissez un *cœur* pour [Inn-ki|Inky]. Ça lui en fera *quatre* !", "p": 0.35}
+  ]
+ },
+ "temps": {
+  "titre": "Cléopâtre est plus proche de votre téléphone que des pyramides",
+  "lignes": [
+   {"id": "h1", "t": "*Cléopâtre* est plus proche de votre *téléphone*,", "p": 0.12},
+   {"id": "h2", "t": "que de la construction des *pyramides*.", "p": 0.25},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "La grande pyramide est terminée vers moins [deux mille cinq cent soixante|2560].", "p": 0.1},
+   {"id": "a2", "t": "Cléopâtre naît presque [deux mille cinq cents|2500] ans *plus tard*.", "p": 0.2},
+   {"id": "a3", "t": "Entre elle et vous ? Seulement [deux mille cent|2100] ans.", "p": 0.3},
+   {"id": "a4", "t": "Votre cerveau se trompe sur le *temps*. Et ça va être de pire en pire.", "p": 0.3},
+   {"id": "b1", "t": "Quand les Égyptiens bâtissent cette pyramide, il reste des *mammouths* sur Terre.", "p": 0.15},
+   {"id": "b2", "t": "*Vivants* ! Sur une île, au large de la Sibérie.", "p": 0.3},
+   {"id": "b3", "t": "Quand le dernier s'éteint, la pyramide a déjà plus de *[cinq cents|500]* ans.", "p": 0.3},
+   {"id": "c1", "t": "La tour Eiffel et *Nintendo* ont le même âge. [Mille huit cent quatre-vingt-neuf|1889] !", "p": 0.15},
+   {"id": "c2", "t": "À l'époque, la marque vend des *cartes à jouer*.", "p": 0.3},
+   {"id": "d1", "t": "Et l'université d'Oxford est plus vieille que l'empire *aztèque*. De plus de *deux siècles* !", "p": 0.3},
+   {"id": "e1", "t": "Et maintenant, le plus fou.", "p": 0.25},
+   {"id": "e2", "t": "Le stégosaure vivait il y a [cent cinquante|150] millions d'années.", "p": 0.12},
+   {"id": "e3", "t": "Le T-rex, il y a [soixante-six|66] millions d'années.", "p": 0.15},
+   {"id": "e3b", "t": "Quand le T-rex apparaît, le stégosaure est déjà un *fossile* !", "p": 0.3},
+   {"id": "e4", "t": "Entre eux deux ? [Quatre-vingt-quatre|84] millions d'années. Entre le T-rex et vous ? *[Soixante-six|66]*.", "p": 0.25},
+   {"id": "e5", "t": "Autrement dit, le *T-rex* est plus proche de votre téléphone, que du *stégosaure*.", "p": 0.35},
+   {"id": "cta", "t": "Lequel vous a retourné le *cerveau* ? Dites-le en commentaire.", "p": 0.35}
+  ]
+ },
+ "france": {
+  "titre": "La plus longue frontière de France n'est pas celle que vous croyez",
+  "lignes": [
+   {"id": "h1", "t": "Quel pays partage la plus longue frontière avec la *France* ?", "p": 0.2},
+   {"id": "h2", "t": "L'Espagne ? La Belgique ? *Raté* !", "p": 0.35},
+   {"id": "h3", "t": "C'est le *Brésil*.", "p": 0.35},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "[Sept cent trente|730] kilomètres, en pleine forêt *amazonienne*. Parce que la Guyane, c'est la *France* !", "p": 0.3},
+   {"id": "a1b", "t": "Il y a même un *pont* entre les deux pays, ouvert en [deux mille dix-sept|2017].", "p": 0.3},
+   {"id": "a2", "t": "Et dès qu'on regarde la carte en entier, ça devient *très* bizarre.", "p": 0.25},
+   {"id": "b1", "t": "La France touche les *Pays-Bas*. Pas en Europe : dans les *Caraïbes*, sur l'île de Saint-Martin, coupée en deux.", "p": 0.3},
+   {"id": "b2", "t": "C'est le pays qui a le plus de fuseaux horaires au monde : *[douze|12]* ! Plus que la Russie.", "p": 0.2},
+   {"id": "b2b", "t": "En hiver, quand il est *midi* à Paris, il est une heure du *matin* à Tahiti.", "p": 0.2},
+   {"id": "b3", "t": "Du coup, à chaque instant, il fait jour quelque part en France. Le soleil ne s'y couche *jamais*.", "p": 0.35},
+   {"id": "c1", "t": "Son domaine maritime est le *deuxième* de la planète.", "p": 0.15},
+   {"id": "c2", "t": "Plus de [dix|10] millions de kilomètres carrés. À peu près la taille de l'*Europe* !", "p": 0.15},
+   {"id": "c3", "t": "C'est [dix-huit|18] fois la surface de l'*Hexagone*.", "p": 0.35},
+   {"id": "d1", "t": "Et en [deux mille vingt|2020], un avion a relié *Tahiti* à *Paris*, sans escale.", "p": 0.15},
+   {"id": "d2", "t": "[Quinze mille sept cents|15 700] kilomètres. Environ [seize|16] heures de vol.", "p": 0.3},
+   {"id": "d3", "t": "C'était un vol *intérieur*.", "p": 0.45},
+   {"id": "cta", "t": "Envoyez cette vidéo à quelqu'un qui aurait répondu : *l'Espagne*.", "p": 0.35}
+  ]
+ },
+ "lune": {
+  "titre": "La Lune est en train de nous quitter",
+  "lignes": [
+   {"id": "h1", "t": "La Lune est en train de nous *quitter*.", "p": 0.3},
+   {"id": "h2", "t": "Chaque année, elle s'éloigne de [trois virgule huit|3,8] *centimètres*. À peu près la vitesse à laquelle poussent vos *ongles*.", "p": 0.25},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "Comment on le sait ? Les astronautes d'*Apollo* ont laissé des *miroirs* sur la Lune.", "p": 0.15},
+   {"id": "a2", "t": "Depuis la Terre, on leur tire dessus au *laser*. Et on chronomètre l'aller-retour.", "p": 0.15},
+   {"id": "a3", "t": "L'un de ces lasers est en France, près de *Grasse*.", "p": 0.3},
+   {"id": "a4", "t": "Verdict : depuis les premiers pas d'Armstrong, elle a déjà reculé de plus de *deux mètres*.", "p": 0.3},
+   {"id": "b1", "t": "Et ce départ change tout. Car la Lune *freine* la rotation de la Terre, et nos journées *rallongent*.", "p": 0.25},
+   {"id": "b2", "t": "Il y a [un virgule quatre|1,4] milliard d'années, une journée durait à peine plus de *[dix-huit|18] heures*.", "p": 0.2},
+   {"id": "b3", "t": "Au temps des derniers *dinosaures* ? [Vingt-trois heures trente|23 h 30].", "p": 0.25},
+   {"id": "b4", "t": "Donc si vos journées vous semblent trop courtes, soyez *patient*.", "p": 0.35},
+   {"id": "c1", "t": "Mais il y a un prix à payer.", "p": 0.15},
+   {"id": "c2", "t": "Aujourd'hui, la Lune a pile la bonne taille dans le ciel pour cacher le *Soleil*. C'est ce qui nous offre les *éclipses totales*.", "p": 0.25},
+   {"id": "c3", "t": "Mais un jour, elle sera trop *loin*. Et donc, trop *petite*.", "p": 0.25},
+   {"id": "c4", "t": "Dans environ [six cents|600] millions d'années, la Terre vivra sa toute *dernière* éclipse totale.", "p": 0.35},
+   {"id": "d1", "t": "On vit pile au *bon moment* pour en profiter.", "p": 0.3},
+   {"id": "cta", "t": "*Abonnez-vous*. Et ce soir, regardez-la bien.", "p": 0.4}
+  ]
+ },
+ "tardigrade": {
+  "titre": "Il survit à l'espace, mais pas à la canicule",
+  "lignes": [
+   {"id": "h1", "t": "Cet animal a survécu dans l'*espace*. Sans combinaison !", "p": 0.2},
+   {"id": "h2", "t": "Et il y en a sûrement tout près de *chez vous*.", "p": 0.25},
+   {"id": "sig", "t": "Le saviez-vous ?", "p": 0.35},
+   {"id": "a1", "t": "Voici le *tardigrade*. Un demi-millimètre, huit pattes, et une tête d'*ourson*.", "p": 0.15},
+   {"id": "a2", "t": "Il vit dans la *mousse*, sur les murs et les arbres.", "p": 0.2},
+   {"id": "a3", "t": "Quand tout va mal, il se vide de son eau, se roule en boule, et met sa vie sur *pause*.", "p": 0.35},
+   {"id": "b1", "t": "Moins [deux cent soixante-douze|272] degrés ? Il *survit*.", "p": 0.12},
+   {"id": "b2", "t": "[Cent cinquante|150] degrés ? Il *survit*.", "p": 0.25},
+   {"id": "b3", "t": "En [deux mille sept|2007], des chercheurs l'ont exposé au *vide spatial* pendant [dix|10] jours.", "p": 0.12},
+   {"id": "b4", "t": "De retour sur Terre, un peu d'eau, et beaucoup se sont *réveillés* !", "p": 0.3},
+   {"id": "b5", "t": "D'autres ont passé [trente|30] ans dans un *congélateur*. À leur réveil, l'un d'eux a pondu des *œufs*.", "p": 0.35},
+   {"id": "b6", "t": "Il y en a même eu sur la *Lune* ! En [deux mille dix-neuf|2019], une sonde qui en transportait des *milliers* s'y est écrasée.", "p": 0.35},
+   {"id": "c1", "t": "Alors, *invincible* ? Non. Il a un point faible. Et il est *ridicule*.", "p": 0.4},
+   {"id": "c2", "t": "La *canicule*.", "p": 0.4},
+   {"id": "c3", "t": "Quand il est actif, une seule journée à [trente-sept|37] degrés peut suffire à en tuer la *moitié*.", "p": 0.25},
+   {"id": "c4", "t": "Il résiste au vide de l'espace, mais pas à un mois d'août dans le *Sud*.", "p": 0.4},
+   {"id": "cta", "t": "Si vous aussi, vous survivez à tout, sauf à la canicule, *abonnez-vous*.", "p": 0.35}
+  ]
+ }
+}

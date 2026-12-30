@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kit de publication</title>
+<meta name="claude:search" content="Kit de publication en français pour six vidéos verticales « Le saviez-vous ? ». On choisit une vidéo par sa couverture, puis on copie le texte prêt pour TikTok, YouTube ou Instagram, le commentaire à épingler et les sources. Donne aussi les réglages avant publication et les seuils de rémunération. Page jaune et violette, avec une rangée de couvertures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sol:light-dark(#ffc93c,#1d0f40);--encre:light-dark(#24104f,#fff6dc);--carte:light-dark(#ffffff,#2d1a5c);--doux:light-dark(#5a4a7d,#cbbfe8);--trait:light-dark(#e6dcf7,#4a3485);--btn:light-dark(#24104f,#ffc93c);--btnt:light-dark(#ffffff,#24104f);--vif:light-dark(#d62f5b,#ff8aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sol);color:var(--encre);font:16px/1.55 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+.bande{padding:clamp(24px,4vw,52px) max(4vw,16px)}.dans{max-width:1080px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:800;font-size:clamp(24px,4.4vw,32px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+h3{font-weight:700;font-size:18px;line-height:1.3;margin:0}
+p{margin:0 0 10px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.couv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px max(4vw,16px) 14px;scrollbar-width:thin;scrollbar-color:var(--encre) transparent}
+.couv button{flex:0 0 clamp(128px,15.4vw,172px);scroll-snap-align:center;border:0;padding:0;background:none;color:inherit;font:500 15px/1.25 Rubik,"Trebuchet MS",sans-serif;text-align:left;cursor:pointer}
+.couv img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;outline:4px solid transparent;outline-offset:2px;margin:6px 0 10px}
+.couv [aria-pressed=true] img{outline-color:var(--encre)}.couv [aria-pressed=true]{font-weight:700}
+@media(min-width:1180px){.couv{justify-content:center}}
+.carte{background:var(--carte);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.choix{display:flex;gap:6px;margin:0 0 18px;background:var(--sol);padding:5px;border-radius:14px}
+.choix button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:inherit;font:700 15px Rubik,sans-serif;cursor:pointer}
+.choix [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.bloc{border-top:2px solid var(--trait);padding:16px 0 18px}.bloc:last-child{padding-bottom:0}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:70ch}
+.copie{flex:none;min-height:44px;min-width:104px;border:0;border-radius:12px;padding:0 18px;background:var(--btn);color:var(--btnt);font:700 15px Rubik,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+ul,ol{margin:0;padding-left:1.2em}li{margin:0 0 8px}li::marker{font-weight:700}
+.gros{font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:8px 0 6px}
+.note{color:var(--doux);font-size:15px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.profil{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center}.profil img{width:100%;border-radius:50%;display:block}
+@media(max-width:480px){.profil{grid-template-columns:minmax(0,84px) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bande" style="padding-bottom:6px"><div class="dans"><h1>Kit de publication</h1><p>Choisissez une vidéo, copiez le texte, collez-le dans l'application.</p></div></div>
+  <div class="couv" id="couv" role="group" aria-label="Choisir une vidéo"></div>
+</header>
+<main>
+  <section class="bande" style="padding-top:14px"><div class="dans carte">
+    <h2 id="titre"></h2>
+    <div class="choix" id="choix" role="group" aria-label="Choisir le réseau"></div>
+    <div id="textes" aria-live="polite"></div>
+  </div></section>
+
+  <section class="bande" style="padding-top:0"><div class="dans deux">
+    <div class="carte"><h2>Avant de publier</h2><ul>
+      <li>Envoyez le fichier d'origine : passer par WhatsApp ou une capture d'écran abîme l'image.</li>
+      <li>Gardez le son de la vidéo : la musique et les bruitages ont été créés pour elle.</li>
+      <li>Choisissez l'image de couverture fournie quand l'application le propose.</li>
+      <li>Laissez « Voix générée par IA » dans le texte : la licence de la voix le demande.</li>
+      <li>Répondez aux premiers commentaires et épinglez celui qui est proposé.</li>
+    </ul></div>
+    <div class="carte"><h2>Ordre conseillé</h2><p>Trois vidéos par semaine, la même sur les trois réseaux le même jour. Commencez par les plus partageables.</p><ol>
+      <li>Cléopâtre</li><li>La frontière</li><li>La pieuvre</li><li>Le nuage</li><li>Le tardigrade</li><li>La Lune</li>
+    </ol><p class="note" style="margin-top:12px">C'est un conseil de rythme, pas une règle des plateformes.</p></div>
+  </div></section>
+
+  <section class="bande" style="padding-top:0"><div class="dans">
+    <h2>À partir de quand ça rapporte</h2>
+    <p>Six vidéos lancent la chaîne ; elles ne paient pas toutes seules. Rien n'est versé avant ces seuils, et il faut publier régulièrement pour les atteindre.</p>
+    <div class="deux" style="margin-top:18px">
+      <div class="carte"><h3>TikTok</h3><p class="gros">10 000 abonnés</p><p>et 100 000 vues sur les 30 derniers jours. Il faut 18 ans, un compte personnel, et des vidéos originales d'au moins une minute.</p><p class="note"><a href="https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program">Règles officielles</a>. TikTok veut des vidéos conçues et produites par vous, sans dire clairement ce qu'il accepte de l'IA. Mettre votre propre voix renforcerait votre dossier.</p></div>
+      <div class="carte"><h3>YouTube</h3><p class="gros">1 000 abonnés</p><p>et 10 millions de vues Shorts en 90 jours. Pour toute demande faite à partir du 1<sup>er</sup> février 2027, ce sera 20 millions.</p><p class="note"><a href="https://support.google.com/youtube/answer/72851?hl=en">Règles officielles</a>. Les vidéos produites en série et répétitives sont refusées : gardez des sujets et des animations différents.</p></div>
+      <div class="carte"><h3>Instagram</h3><p class="gros">Pas payé à la vue</p><p>en France. L'argent y vient des partenariats, de l'affiliation, des cadeaux et des abonnements payants.</p><p class="note"><a href="https://creapreneurs.io/blog/monetisation-instagram/">Détail des options</a> (source non officielle)</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Seuils relevés le 30 décembre 2026.</p>
+  </div></section>
+
+  <section class="bande" style="padding-top:0"><div class="dans carte">
+    <h2>Profil de la chaîne</h2>
+    <div class="profil"><img src="couv/profil.jpg" alt="Mascotte ronde et jaune, avec un point d'interrogation en guise de cheveux"><div><p id="bio">Des faits vrais qui retournent le cerveau. Une minute chrono.</p><button class="copie" id="cbio">Copier</button></div></div>
+    <p class="note" style="margin-top:14px">Cherchez d'abord un nom libre sur les trois réseaux, puis prenez le même partout.</p>
+  </div></section>
+
+  <footer class="bande" style="padding-top:0"><div class="dans note">
+    <p>Étiquette IA : TikTok <a href="https://www.tiktok.com/creator-academy/en/article/ai-generated-content-label">ne la demande pas</a> pour une voix de synthèse qui n'imite personne, et YouTube <a href="https://support.google.com/youtube/answer/14328491?hl=en-GB">ne la demande pas</a> pour un dessin animé. L'activer reste possible.</p>
+    <p>Voix : Supertonic 3. Instruments : VSCO 2 CE, Versilian Studios (domaine public). Cartes : Natural Earth. Police des vidéos : Bricolage Grotesque.</p>
+  </div></footer>
+</main>
+<script>
+{
+const IA = 'Voix générée par IA.', CRED = 'Animation originale, voix générée par IA. Instruments : VSCO 2 CE, Versilian Studios.';
+const V = [
+ {id:'temps',nom:'Cléopâtre',titre:'Cléopâtre est plus proche de votre téléphone que des pyramides',d:'1 min 05',
+  tt:`Le T-rex est plus proche de votre téléphone que du stégosaure 🦖📱 Et ce n'est pas le pire. ${IA}\n\n#lesaviezvous #histoire #dinosaure #culturegenerale #apprendresurtiktok`,
+  yt:`Cléopâtre est plus proche de votre téléphone que des pyramides`,
+  yd:`Cléopâtre, les mammouths, Nintendo, Oxford, le T-rex : cinq comparaisons qui prouvent que votre cerveau se trompe sur le temps.\n\nRepères : grande pyramide vers −2560, naissance de Cléopâtre en −69, tour Eiffel et Nintendo en 1889, premiers cours à Oxford en 1096, fondation de Tenochtitlan en 1325.\n\nSources : Smithsonian Magazine, World Atlas, Nintendo, American Museum of Natural History.\n${CRED}\n\n#lesaviezvous #histoire #dinosaure`,
+  ig:`Votre cerveau se trompe sur le temps, et on peut le prouver 🧠\n\nEnvoyez cette vidéo à quelqu'un qui adore l'histoire.\n\n${IA}\n\n#lesaviezvous #histoire #dinosaure #culturegenerale #cleopatre`,
+  com:`Laquelle vous a retourné le cerveau ? 1 Cléopâtre, 2 mammouths, 3 Nintendo, 4 T-rex. Votez 👇`,
+  src:[['Cléopâtre et la grande pyramide','https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html'],['Derniers mammouths, île Wrangel','https://www.smithsonianmag.com/smart-news/what-killed-the-last-woolly-mammoths-scientists-say-it-wasnt-inbreeding-180984632/'],['Nintendo, 1889','https://www.nintendo.co.jp/corporate/en/history/index.html'],['Oxford et les Aztèques','https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/'],['Stégosaure et T-rex','https://www.amnh.org/explore/ology/paleontology/apex']]},
+ {id:'france',nom:'La frontière',titre:"La plus longue frontière de France n'est pas celle que vous croyez",d:'1 min 03',
+  tt:`Espagne, Belgique, Italie… ou ??? 🇫🇷 Répondez avant de regarder. ${IA}\n\n#lesaviezvous #france #geographie #culturegenerale #apprendresurtiktok`,
+  yt:`La plus longue frontière de la France ? Pas l'Espagne, pas la Belgique…`,
+  yd:`La réponse se cache en pleine forêt. Et la suite est encore plus bizarre : 12 fuseaux horaires, une frontière avec les Pays-Bas et le deuxième domaine maritime du monde.\n\nPrécision : sur l'île de Saint-Martin, la France touche Sint Maarten, qui fait partie du royaume des Pays-Bas.\n\nSources : Sénat, CNES, Guinness World Records, limitesmaritimes.gouv.fr, Vie publique, Universalis.\n${CRED}\n\n#lesaviezvous #france #geographie`,
+  ig:`La France a une frontière que presque personne ne devine 🇫🇷\n\nEnvoyez cette vidéo à quelqu'un qui aurait répondu « l'Espagne ».\n\n${IA}\n\n#lesaviezvous #france #geographie #culturegenerale #outremer`,
+  com:`Soyez honnête : vous aviez répondu quoi ? 🇪🇸 🇧🇪 🇮🇹 👇`,
+  src:[['730 km avec le Brésil (Sénat)','https://www.senat.fr/rap/r22-846/r22-84621.html'],['La frontière vue par le CNES','https://cnes.fr/geoimage/guyane-francaise-bresil-la-frontiere-un-territoire-longtemps-conteste-une-difficile'],['12 fuseaux horaires','https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones'],['Surface maritime','https://limitesmaritimes.gouv.fr/sites/default/files/2023-03/Superficies_espaces_maritimes_Fr_230126.pdf'],['Deuxième domaine maritime','https://www.vie-publique.fr/parole-dexpert/281092-la-france-une-puissance-maritime'],['Saint-Martin','https://www.universalis.fr/encyclopedie/saint-martin-ile/'],["Pont sur l'Oyapock",'https://structurae.net/fr/ouvrages/pont-sur-oyapock'],['Vol Tahiti–Paris','https://onemileatatime.com/air-tahiti-nui-longest-flight']]},
+ {id:'pieuvre',nom:'La pieuvre',titre:'3 cœurs, le sang bleu, et une évasion',d:'1 min 01',
+  tt:`3 cœurs, le sang bleu, et une vraie évasion 🐙 Attendez de voir par où elle est passée. ${IA}\n\n#lesaviezvous #animaux #pieuvre #ocean #apprendresurtiktok`,
+  yt:`3 cœurs, le sang bleu et une évasion : l'incroyable pieuvre`,
+  yd:`Trois cœurs, du sang bleu, des neurones plein les bras… et l'histoire vraie d'Inky, la pieuvre qui s'est échappée de son aquarium en 2016.\n\nSources : Smithsonian Magazine, Live Science, Science News, Scientific American, National Geographic.\n${CRED}\n\n#lesaviezvous #animaux #ocean`,
+  ig:`Elle a trois cœurs, le sang bleu, et elle s'est évadée d'un aquarium 🐙\n\nLaissez un cœur pour Inky : ça lui en fera quatre.\n\n${IA}\n\n#lesaviezvous #animaux #pieuvre #ocean #culturegenerale`,
+  com:`Bonus : c'est Victor Hugo qui a popularisé le mot « pieuvre », en 1866. Avant, on disait surtout « poulpe » 🐙`,
+  src:[['Trois cœurs, sang bleu','https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/'],["Le cœur qui s'arrête",'https://www.livescience.com/how-many-hearts-does-an-octopus-have'],['500 millions de neurones','https://pmc.ncbi.nlm.nih.gov/articles/PMC8988249'],['Des bras qui goûtent','https://www.sciencenews.org/article/octopus-taste-touch-arm-suckers'],['Daltonienne','https://www.scientificamerican.com/article/octopuses-are-colorblind-heres-how-they-see-the-world/'],['Vitesse du camouflage','https://dan.org/alert-diver/article/natures-best-and-fastest-camouflage/'],['Passer dans un trou minuscule','https://sciencenews.org/article/octopuses-squeeze-escape-steps-video'],["L'évasion d'Inky",'https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-intelligence'],['Le mot « pieuvre »','https://www.lalanguefrancaise.com/dictionnaire/definition/pieuvre']]},
+ {id:'nuage',nom:'Le nuage',titre:'Ce nuage pèse 500 tonnes',d:'1 min 01',
+  tt:`500 tonnes au-dessus de votre tête ☁️🐘 Alors pourquoi il ne tombe pas ? ${IA}\n\n#lesaviezvous #science #nuage #meteo #apprendresurtiktok`,
+  yt:`Ce petit nuage pèse 500 tonnes. Pourquoi il ne tombe pas ?`,
+  yd:`Un petit nuage de beau temps contient environ 500 tonnes d'eau, le poids d'une centaine d'éléphants. Alors pourquoi il ne nous tombe pas sur la tête ? Réponse en une minute.\n\nSources : USGS, NASA, IPSL, Penn State University, Live Science.\n${CRED}\n\n#lesaviezvous #science #nuage`,
+  ig:`Ce petit nuage pèse autant que 100 éléphants ☁️🐘\n\nEnvoyez cette vidéo à quelqu'un qui a toujours la tête dans les nuages.\n\n${IA}\n\n#lesaviezvous #science #nuage #meteo #culturegenerale`,
+  com:`À votre avis, combien peut peser un gros nuage d'orage ? Dites un nombre avant la 23e seconde ⛈️`,
+  src:[["Poids d'un nuage (USGS)",'https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh'],['Forme des gouttes (NASA)','https://gpm.nasa.gov/resources/faq/are-raindrops-really-shaped-teardrops'],['Un million de gouttelettes','https://courses.ems.psu.edu/meteo300/book/export/html/525'],["Nuages d'orage (IPSL)",'https://www.ipsl.fr/?p=1548672'],['100 éléphants','https://www.sciencealert.com/this-is-how-much-a-cloud-weighs'],['Pourquoi un nuage flotte','https://livescience.com/planet-earth/why-do-clouds-float']]},
+ {id:'tardigrade',nom:'Le tardigrade',titre:"Il survit à l'espace, mais pas à la canicule",d:'1 min 03',
+  tt:`Il a survécu 10 jours dans l'espace, sans combinaison 🚀 Son point faible ? Ridicule. ${IA}\n\n#lesaviezvous #animaux #espace #science #apprendresurtiktok`,
+  yt:`Il survit au vide de l'espace… mais pas à la canicule`,
+  yd:`Le tardigrade encaisse le froid extrême, le vide spatial et 30 ans de congélateur. Son point faible est franchement ridicule.\n\nPrécision : la limite de 37 °C a été mesurée sur une espèce, active et non acclimatée, pendant 24 heures.\n\nSources : Agence spatiale européenne, National Institute of Polar Research (Japon), Scientific Reports, Smithsonian Magazine.\n${CRED}\n\n#lesaviezvous #animaux #espace`,
+  ig:`Il résiste au vide de l'espace, mais pas à un mois d'août dans le Sud 🥵\n\nMentionnez quelqu'un qui a le même point faible.\n\n${IA}\n\n#lesaviezvous #animaux #espace #science #culturegenerale`,
+  com:`Et vous, votre point faible ridicule, c'est quoi ? 👇`,
+  src:[["Dix jours dans l'espace (ESA)",'https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space'],['Trente ans congelés','https://www.nipr.ac.jp/english/news/20160217.html'],['La limite de 37 °C','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6952461/'],['Le crash sur la Lune','https://www.smithsonianmag.com/smart-news/crashed-spacecraft-might-have-put-water-bears-moon-180972840/']]},
+ {id:'lune',nom:'La Lune',titre:'La Lune est en train de nous quitter',d:'1 min 05',
+  tt:`La Lune s'éloigne à la vitesse où poussent vos ongles 🌙 Et il y a un prix à payer. ${IA}\n\n#lesaviezvous #espace #lune #science #apprendresurtiktok`,
+  yt:`La Lune est en train de nous quitter (et ça change tout)`,
+  yd:`Chaque année, la Lune s'éloigne de 3,8 centimètres. Nos journées rallongent et, un jour, il n'y aura plus d'éclipse totale.\n\nSources : CNES, Cité de l'espace, université du Wisconsin, American Geophysical Union, Space.com.\n${CRED}\n\n#lesaviezvous #espace #lune`,
+  ig:`La Lune nous quitte, 3,8 centimètres par an 🌙\n\nCe soir, regardez-la bien.\n\n${IA}\n\n#lesaviezvous #espace #lune #science #culturegenerale`,
+  com:`Prochaine éclipse totale près de chez nous : le 2 août 2027, dans le sud de l'Espagne et au Maghreb. Qui y va ? 🌑`,
+  src:[['Les miroirs et le laser (CNES)','https://cnes.fr/actualites/1970-premiere-mesure-de-distance-terrelune'],["La Lune s'éloigne",'https://www.cite-espace.com/drole-despace/la-lune-seloigne/'],['Une journée de 18 heures','https://news.wisc.edu/thank-the-moon-for-earths-lengthening-day'],['23 h 30 au temps des dinosaures','https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/'],['La dernière éclipse totale','https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html'],['Éclipse du 2 août 2027 (ESA)','https://www.esa.int/ESA_Multimedia/Images/2026/05/Total_solar_eclipse_2_August_2027_Map_of_totality_in_Spain']]}
+];
+const R = {tt:'TikTok',yt:'YouTube',ig:'Instagram'}, $ = i => document.getElementById(i), h = (n, p = {}, ...e) => { const x = Object.assign(document.createElement(n), p); x.append(...e); return x; };
+let v = 0, r = 'tt';
+try { const m = JSON.parse(localStorage.getItem('kit') || '{}'); if (V[m.v]) v = m.v; if (R[m.r]) r = m.r; } catch {}
+async function copie(b, zone) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(zone.textContent); } catch { ok = false; const s = getSelection(), a = document.createRange(); a.selectNodeContents(zone); s.removeAllRanges(); s.addRange(a); }
+  b.textContent = ok ? 'Copié' : 'Texte sélectionné'; clearTimeout(b.m); b.m = setTimeout(() => b.textContent = 'Copier', 2200);
+}
+function bloc(titre, texte) { const z = h('p', {className:'txt', textContent:texte}), b = h('button', {className:'copie', textContent:'Copier', type:'button'}); b.setAttribute('aria-label', 'Copier : ' + titre); b.onclick = () => copie(b, z); return h('div', {className:'bloc'}, h('div', {className:'tete'}, h('h3', {textContent:titre}), b), z); }
+function montre() {
+  const e = V[v]; try { localStorage.setItem('kit', JSON.stringify({v, r})); } catch {}
+  $('titre').textContent = e.titre; [...$('couv').children].forEach((b, i) => b.setAttribute('aria-pressed', i === v)); [...$('choix').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.r === r));
+  const t = $('textes'); t.replaceChildren(); if (r === 'yt') t.append(bloc('Titre', e.yt), bloc('Description', e.yd)); else t.append(bloc('Légende', e[r])); t.append(bloc('Commentaire à épingler', e.com));
+  const l = h('ul'); e.src.forEach(([n, u]) => l.append(h('li', {}, h('a', {href:u, textContent:n})))); t.append(h('details', {className:'bloc'}, h('summary', {textContent:`Sources vérifiées (${e.src.length})`}), l));
+}
+V.forEach((e, i) => { const b = h('button', {type:'button'}, h('img', {src:`couv/${e.id}.jpg`, alt:'', width:540, height:960}), `${e.nom}, ${e.d}`); b.onclick = () => { v = i; montre(); }; $('couv').append(b); });
+Object.entries(R).forEach(([k, n]) => { const b = h('button', {type:'button', textContent:n}); b.dataset.r = k; b.onclick = () => { r = k; montre(); }; $('choix').append(b); });
+$('cbio').onclick = () => copie($('cbio'), $('bio')); montre();
+}
+</script>
+</body>
+</html>
