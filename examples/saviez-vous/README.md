@@ -48,6 +48,10 @@ Refaire seulement le son d'une vidéo déjà produite : `node produire.mjs nuage
 
 Vérifier chaque fait avant de l'écrire : les sources des six épisodes sont dans `kit/index.html`.
 
+## Faire ses propres vidéos sans ligne de commande
+
+Le dossier [`studio/`](studio/README.md) contient un studio d'animation qui s'ouvre dans un navigateur : sujet, texte, voix, personnages 2D (avec ou sans visage), sons sans musique, fichier final. Le texte et la vidéo doivent être validés avant toute sortie.
+
 ## Origine et licences
 
 | Élément | Origine | Licence |

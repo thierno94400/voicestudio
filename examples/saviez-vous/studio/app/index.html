@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Studio d'animation</title>
+<meta name="claude:search" content="Studio d'animation 2D pour fabriquer des vidéos verticales (TikTok, Reels, Shorts) de bout en bout : idée, texte, voix française, personnages animés, sons et fichier MP4. On choisit le style de dessin, les personnages avec ou sans visage, le fond sonore avec ou sans musique, puis on valide le texte et la vidéo avant tout fichier final. Papier blanc, crayon bleu et crayon rouge, feuille d'exposition. Aussi appelé générateur de vidéos, éditeur de dessins animés, faceless video maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<claude-header id="tete">
+  <a href="#accueil" id="marque" aria-label="Studio, retour aux vidéos"><svg viewBox="0 0 54 16" width="44" height="13" aria-hidden="true"><rect x="0" y="4" width="15" height="8" rx="2.500"/><circle cx="27" cy="8" r="6"/><rect x="39" y="4" width="15" height="8" rx="2.500"/></svg></a>
+  <nav id="nav" aria-label="Parties du studio">
+    <a href="#accueil" data-v="accueil">Vidéos</a><a href="#serie" data-v="serie">Série</a><a href="#chaine" data-v="chaine">Ma chaîne</a>
+  </nav>
+</claude-header>
+<main id="vue" tabindex="-1">
+  <section class="hero" id="attente">
+    <div class="dit"><h1>Studio d'animation</h1><p>Une idée, un texte que vous validez, puis une vidéo animée que vous validez aussi. Le studio s'ouvre…</p></div>
+    <div class="table"><span class="vig" style="background-image:url(img/styles-sans.webp);background-size:500% 200%;background-position:0 0;aspect-ratio:9/16"></span></div>
+  </section>
+</main>
+<div id="barre" hidden></div>
+<noscript><p style="padding:20px">Le studio a besoin de JavaScript pour dessiner et animer.</p></noscript>
+<script type="module">
+{
+  const etat = m => { const p = document.querySelector('#attente p'); if (p) p.textContent = m; };
+  import('./js/studio.js').then(s => s.demarrer()).catch(e => { console.error(e); etat('Le studio n’a pas pu s’ouvrir : ' + (e?.message || 'fichier manquant') + '. Rechargez la page ; si cela continue, ouvrez-la dans un navigateur récent.'); });
+}
+</script>
+</body>
+</html>

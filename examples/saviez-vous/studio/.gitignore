@@ -1,0 +1,12 @@
+node_modules/
+app/lib/
+app/polices/
+app/donnees/
+app/img/
+app/sons/
+app/voix/*
+!app/voix/LICENCE.txt
+sons-separes/
+vues/
+profil-*/
+__pycache__/
