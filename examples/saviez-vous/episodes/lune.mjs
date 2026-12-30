@@ -23,7 +23,7 @@ const foule = (c, t, y, col, s = 1) => { boite(c, -40, y + 118, W + 80, H, 0, co
 const escargot = (c, x, y, s, t) => avec(c, { x, y, s }, () => { const k = 1 + .05 * osc(t, 1.2), p = lisse([[-96 * k, 0], [-60, -18], [40, -20], [66, -70], [96, -86], [120, -62], [110, -12], [112 * k, 0]]); cel(c, p, '#F5C892', { ombre: '#CC9355', dx: -4, dy: -8 }); for (const q of [0, 26]) { trait(c, [[92 + q, -80], [98 + q * 1.4, -122]], '#F5C892', 9); rond(c, 98 + q * 1.4, -126, 12, '#fff'); rond(c, 101 + q * 1.4, -126, 6, '#2b1645'); } const co = new Path2D(); co.arc(-8, -64, 66, 0, TAU); cel(c, co, '#A07BF0', { dx: -8, dy: -9 }); c.strokeStyle = '#E4D8FF'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); for (let a = 0; a < 13; a += .2) c.lineTo(-8 + Math.cos(a) * a * 3.7, -64 + Math.sin(a) * a * 3.7); c.stroke(); });
 
 export default function (T) {
-  const s = [], S = (de, f, o = {}) => s.push({ de, f, ...o }), son = [], bruit = (t, n, g = 1) => son.push({ t: +t.toFixed(3), s: n, g });
+  const s = [], S = (de, f, o = {}) => s.push({ de, f, ...o }), son = [], bruit = (t, n, g = 1) => son.push({ t: +t.toFixed(3), s: n, g }), lieux = [], ambi = (t, n) => lieux.push({ t: +t.toFixed(3), s: n });
 
   // 1. Elle fait sa valise
   const depart = (c, u, d, t) => {
@@ -32,7 +32,7 @@ export default function (T) {
     lune(c, { x: 716 + 26 * t, y: 770 - 12 * t + 6 * osc(t, 2.4), s: 1.14, t, r: .05 * osc(t, 1.2), jambes: t * 1.2, g: [-206, -112 + 30 * osc(t, 1.6)], d: [172, 84], valise: .96, humeur: 'triste', lx: -.7, ly: .4 });
     const z = 1 + .012 * osc(t, .9); titre(c, 'LA LUNE', 540, 366, 178, { sc: z, rot: -.02 }); titre(c, 'NOUS QUITTE', 540, 506, 158, { c1: CREME, c2: OR, sc: z, rot: -.02, max: 960 });
   };
-  S(0, depart); bruit(.02, 'tristounet', .8);
+  S(0, depart); ambi(0, 'espace'); bruit(.02, 'valise', .9);
 
   // 2. 3,8 cm par an
   const h2 = T.d('h2'), t38 = T.m('h2', '3,8') - .08, tpeu = T.m('h2', 'peu') - .14;
@@ -43,7 +43,7 @@ export default function (T) {
     lune(c, { x: x + 20, y: y - 262, s: .92, t, jambes: v > 0 && v < 3.8 ? t * 1.6 : 0, r: .05 * osc(t, 1.6), g: [-190, -90 + 26 * osc(t, 1.6)], d: [150, 92], valise: .8, humeur: 'inquiet', lx: -.6 });
     etiquette(c, 'Chaque année', 540, 330, 78, { fondc: '#fff', sc: pop(t, h2 - .05, .4) }); titre(c, `+${v.toFixed(1).replace('.', ',')} CM`, 540, 566, 230, { c1: CREME, c2: OR, sc: pop(t, T.m('h2', "s'éloigne") - .05, .35) * (1 + .1 * puls(t, T.m('h2', 'centimètres') + .1, .3)) });
   }, { tr: 'gauche', trd: .4 });
-  bruit(h2 - .14, 'glisse'); bruit(T.m('h2', "s'éloigne"), 'pas', .7); bruit(T.m('h2', "s'éloigne") + .1, 'montee', .4); bruit(T.m('h2', 'centimètres') + .1, 'clochette', .8);
+  bruit(h2 - .14, 'glisse'); bruit(T.m('h2', "s'éloigne"), 'pas', .7); bruit(T.m('h2', "s'éloigne") + .1, 'elan', .6); bruit(T.m('h2', 'centimètres') + .1, 'clic', .9);
 
   // 3. La vitesse des ongles
   const ton = T.m('h2', 'ongles') - .08;
@@ -57,20 +57,20 @@ export default function (T) {
     });
     titre(c, 'COMME', 540, 330, 120, { sc: pop(t, tpeu + .1, .35), rot: -.02 }); titre(c, 'VOS ONGLES', 540, 474, 168, { c1: '#fff', c2: '#FFD0E4', sc: pop(t, ton - .7, .4, elast), max: 940, rot: -.02 });
   }, { tr: 'zoom', trd: .42 });
-  bruit(tpeu, 'whoosh', .9); bruit(tpeu + .35, 'etire', .8); bruit(ton, 'ding', .8);
-  S(T.d('sig') - .1, (c, u, d, t) => signature(c, u, d, t, { fonds: ['#2A1F78', '#7A5BE0'], rayon: 'rgba(255,255,255,.1)', c2: CREME, deco: (c, u, t) => etoiles(c, t, 60, 6) }), { tr: 'iris', coul: CREME, trd: .36 }); bruit(T.d('sig') - .1, 'jingle', .9);
+  ambi(tpeu, 'interieur'); bruit(tpeu, 'whoosh', .9); bruit(tpeu + .35, 'etire', .8); bruit(ton, 'lime', 1);
+  S(T.d('sig') - .1, (c, u, d, t) => signature(c, u, d, t, { fonds: ['#2A1F78', '#7A5BE0'], rayon: 'rgba(255,255,255,.1)', c2: CREME, deco: (c, u, t) => etoiles(c, t, 60, 6) }), { tr: 'iris', coul: CREME, trd: .36 }); ambi(T.d('sig') - .1, 'nuit'); bruit(T.d('sig') - .1, 'signature', .9);
 
   // 4. Comment on le sait ?
   const a1 = T.d('a1'), tas = T.m('a1', 'Les') - .1, tap = T.m('a1', 'Apollo') - .06, tmi = T.m('a1', 'miroirs') - .08;
   S(a1 - .12, (c, u, d, t) => { ciel(c, t, { s: 9 }); lune(c, { x: 810, y: 620, s: .82, t, humeur: 'surpris', lx: -.6, ly: .6 }); O.collines(c, 1210, { cols: ['#4B3AA0', '#3A2C86', '#2A1F6B'], deco: false }); mascotte(c, { x: 300, y: 1080, s: 1.05, t, ombre: 1, humeur: 'pense', lx: .8, ly: -.7, ...T.parle(t), d: [120, -30, 'moufle'] }); for (const q of [-70, 0, 74]) trait(c, [[566, 1010], [566 + q, 1230]], '#8C98BC', 15); avec(c, { x: 566, y: 1000, r: -.94 + .03 * osc(t, .8) }, () => { const p = new Path2D(); p.roundRect(-130, -34, 230, 68, 14); cel(c, p, '#EF3E52', { dx: 0, dy: -10 }); const q = new Path2D(); q.roundRect(96, -44, 110, 88, 14); cel(c, q, '#FFD93D', { dx: 0, dy: -12 }); boite(c, -168, -20, 44, 40, 8, '#2B1D66'); ovale(c, 206, 0, 12, 42, '#BFE9FF'); }); titre(c, 'COMMENT', 540, 340, 158, { sc: pop(t, a1 - .05, .38) }); titre(c, 'ON LE SAIT ?', 540, 476, 142, { c1: CREME, c2: OR, sc: pop(t, a1 + .16, .38), max: 940 }); }, { tr: 'gauche', trd: .36 });
-  bruit(a1 - .12, 'glisse'); bruit(a1 - .02, 'mystere', .6);
+  bruit(a1 - .12, 'glisse'); bruit(a1 - .02, 'hibou', .8);
   S(tas, (c, u, d, t) => {
     ciel(c, t, { cols: ['#07051C', '#17114A', '#2B2170'], s: 11, n: 150 }); globe(c, { x: 236, y: 560, r: 124, lon: 20 + t * 3, lat: 12, halo: '#7CD0FF', bord: null }); solLunaire(c, 1130); lem(c, 830, 1080, 1.28); etiquette(c, 'Apollo', 830, 690, 74, { fondc: '#fff', sc: pop(t, tap, .38) });
     const k = pop(t, tmi - .35, .4, back(1.2)); const ax = lerp(200, 330, ioC(clamp((t - tas) / 1.6))), pas = t < tas + 1.6 ? Math.abs(osc(t, 1.1)) : 0; if (k > 0) { avec(c, { x: 560, y: 1146 }, () => { trait(c, [[-40, 0], [-30, -70]], '#8C98BC', 12); trait(c, [[46, 0], [30, -70]], '#8C98BC', 12); }); miroir(c, 560, lerp(960, 1010, k), 1.02 * k, t, -.12); if (t > tmi) for (let i = 0; i < 6; i++) etoile(c, 560 + 170 * Math.cos(i * 1.05 + t), 1010 + 150 * Math.sin(i * 1.05 + t), 30 * Math.abs(osc(t, 1.4, i * .17)), '#fff'); }
     astronaute(c, { x: ax, y: 1010 - 44 * pas, s: .98, t, r: .04 * osc(t, .9), j: [[-44, 176 - 20 * osc(t, 1.1) * (pas ? 1 : 0)], [44, 176]], d: k > 0 ? [128, 40] : [118, 70], g: t > tmi ? [-120, -70 + 16 * osc(t, 2)] : [-118, 70], reflet: q => { miroir(q, 34, -44, .2, 0); } });
     titre(c, 'DES MIROIRS !', 540, 380, 150, { c1: '#fff', c2: '#A9E4FF', sc: pop(t, tmi, .4, elast), max: 940, rot: -.03 });
   }, { tr: 'haut', trd: .4 });
-  bruit(tas, 'whoosh', .8); bruit(tas + .3, 'pasgeant', .4); bruit(tap, 'pop', .6); bruit(tmi, 'magie', .9);
+  ambi(tas, 'scaphandre'); bruit(tas, 'whoosh', .8); bruit(tas + .3, 'pasgeant', .4); bruit(tap, 'pop', .6); bruit(tmi, 'verre', .9);
 
   // 5. Le laser et le chronomètre
   const a2 = T.d('a2'), tla = T.m('a2', 'laser') - .06, tch = T.m('a2', 'chronomètre') - .1;
@@ -79,7 +79,7 @@ export default function (T) {
     const up = clamp((t - tla) / .32), re = clamp((t - tla - .32) / .34); if (t > tla && t < tch + 1.4) { laser(c, D0, M, up); if (re > 0) { const q = [lerp(M[0], D0[0], re), lerp(M[1], D0[1], re)]; c.save(); c.globalCompositeOperation = 'screen'; trait(c, [[M[0] + 34, M[1]], [q[0] + 34, q[1]]], 'rgba(150,255,190,.75)', 14); c.restore(); } } O.collines(c, 1160, { cols: ['#3E6FB0', '#2F5795', '#223F78'], deco: false }); dome(c, 250, 1180, 1.05, an);
     mascotte(c, { x: 560, y: 1158, s: .74, t, ombre: 1, humeur: t > tla ? 'surpris' : 'joie', excl: pop(t, tla, .3), ly: -.7, lx: t > tch ? .8 : 0, ...T.parle(t), d: t > tch - .1 ? [140, -20, 'pouce'] : undefined }); const v = clamp((t - tch - .15) / 1.05); chrono(c, 860, 1030, 142, v, pop(t, tch, .4, elast), (2.5 * v).toFixed(1).replace('.', ',') + ' s'); titre(c, 'PIOU !', 300, 560, 170, { c1: '#EFFFF0', c2: '#5CFF93', sc: pop(t, tla, .35, elast) * (1 - inv(t, tla + .75, tla + .95)), rot: -.12 });
   }, { tr: 'haut', trd: .42 });
-  bruit(a2 - .12, 'glisse'); bruit(tla, 'laser', 1); bruit(tla + .34, 'laser', .55); bruit(tch, 'pop', .7); for (let i = 0; i < 5; i++) bruit(tch + .15 + i * .21, 'tic', .7); bruit(tch + 1.2, 'ding', .8);
+  ambi(a2 - .12, 'nuit'); bruit(a2 - .12, 'glisse'); bruit(tla, 'laser', 1); bruit(tla + .34, 'laser', .55); bruit(tch, 'pop', .7); for (let i = 0; i < 5; i++) bruit(tch + .15 + i * .21, 'tic', .7); bruit(tch + 1.2, 'chronometre', .9);
 
   // 6. Grasse
   const a3 = T.d('a3'), tfr = T.m('a3', 'France') - .08, tgr = T.m('a3', 'Grasse') - .1, METRO = morceaux(atlas('50m').id['250'], ([lo, la]) => la > 40 && lo > -10 && lo < 12), PF = geoConicConformal().parallels([44, 49]).rotate([-2.5, 0]).fitExtent([[-380, -370], [380, 370]], METRO), hexa = () => sprite('hexaL', 900, 900, c => { c.save(); c.translate(0, 18); chemin(c, PF, METRO, '#1A1158'); c.restore(); chemin(c, PF, METRO, '#8F78F0', '#fff', 9); });
@@ -94,7 +94,7 @@ export default function (T) {
     mascotte(c, { x: 150, y: 1000, s: .82, t, ombre: 1, acc: acc.casque, humeur: t > t2m ? 'fou' : 'joie', excl: pop(t, t2m, .3), ...T.parle(t), lx: .8, d: [118, -56, 'moufle'] }); { const p = new Path2D(); p.roundRect(196, y - 62, 108, 124, 26); cel(c, p, '#EF3E52', { dx: -8, dy: -10 }); rond(c, 250, y, 30, '#fff'); rond(c, 250, y, 14, '#EF3E52'); }
     const an = Math.round(lerp(1969, 2026, k)); titre(c, 'VERDICT', 540, 420, 190, { c1: CREME, c2: OR, sc: pop(t, a4 - .02, .35, elast) * (1 - inv(t, tde - .05, tde + .12)) }); etiquette(c, String(an), 540, 636, 96, { fondc: '#fff', sc: pop(t, tde + .05, .35) }); titre(c, '+2 MÈTRES', 540, 452, 184, { c1: CREME, c2: OR, sc: pop(t, t2m, .4, elast), max: 940, rot: -.03 });
   }, { tr: 'gauche', trd: .4 });
-  bruit(a4 - .12, 'glisse'); bruit(a4, 'tampon', .8); bruit(tde, 'etire', .6); for (let i = 0; i < 9; i++) bruit(tde + .2 + i * .36, 'tic', .45); bruit(t2m, 'tada', .7);
+  ambi(a4 - .12, 'espace'); bruit(a4 - .12, 'glisse'); bruit(a4, 'tampon', .8); bruit(tde, 'ruban', .9); for (let i = 0; i < 9; i++) bruit(tde + .2 + i * .36, 'tic', .45); bruit(t2m, 'verrou', 1);
 
   // 8. Ça change tout
   const b1 = T.d('b1'), tca = T.m('b1', 'Car') - .14, tfre = T.m('b1', 'freine') - .06, tj = T.m('b1', 'nos') - .1, tra = T.m('b1', 'rallongent') - .08;
@@ -120,12 +120,12 @@ export default function (T) {
     c.fillStyle = degrade(c, [M('#2E9FB8', '#1D2C74'), M('#176A8E', '#101A4E')], 0, 1130, 0, H); c.beginPath(); c.moveTo(-60, H); for (let x = -60; x <= W + 60; x += 18) c.lineTo(x, 1150 + 8 * Math.sin(x * .02 + t * 3)); c.lineTo(W + 60, H); c.fill(); for (const [x, y, z] of [[96, 1212, 1.1], [240, 1236, .8], [900, 1236, 1], [1030, 1212, 1.2], [760, 1500, 1.4], [260, 1580, 1.6]]) avec(c, { x, y, s: z }, () => { const p = lisse([[-70, 30], [-62, -20], [-24, -44], [26, -42], [62, -16], [70, 30]]); cel(c, p, '#8A6A7A', { dx: -8, dy: -8 }); for (const q of [-10, 8]) trait(c, courbe([[-54, q], [0, q - 12], [54, q]], 5), 'rgba(255,255,255,.25)', 6); });
     const m = (t - b2) * 1.6; O.horloge(c, 540, 810, 236 * pop(t, b2, .4), { n: 18, h: (m % 18) * 12 / 18, m: (m * 3 % 1) * 60, fondc: '#FFF9E3', bord: '#2B1D66', col: '#2B1D66' }); etiquette(c, "Il y a 1,4 milliard d'années", 540, 1118, 66, { fondc: '#fff', sc: pop(t, t14, .38), rot: -.02 }); titre(c, '18 HEURES', 540, 440, 178, { c1: CREME, c2: OR, sc: pop(t, t18, .4, elast), max: 940, rot: -.03 }); etiquette(c, 'la journée', 540, 520, 58, { fondc: '#fff', sc: pop(t, t18 + .12, .35), rot: -.03 });
   }, { tr: 'dezoom', trd: .42 });
-  bruit(b2 - .12, 'rembobine', .9); for (let i = 0; i < 12; i++) bruit(b2 + .3 + i * .34, 'tictac', .5); bruit(t18, 'gong', .8);
+  ambi(b2 - .12, 'mer'); bruit(b2 - .12, 'rembobine', .9); for (let i = 0; i < 12; i++) bruit(b2 + .3 + i * .34, 'tictac', .5); bruit(t18, 'impact', .8);
 
   // 10. Le réveil du T-rex
   const b3 = T.d('b3'), t23 = T.m('b3', '23') - .06;
   S(b3 - .12, (c, u, d, t) => { jungle(c, t, { cols: ['#2A1D6E', '#7A4AB8', '#F09A8A'], vert: '#3C8F8B', volcan: 1 }); trex(c, { x: 430, y: 940, s: 1.36, t, ouv: t > t23 ? .95 : .15 + .3 * T.parle(t).ouv, humeur: t > t23 ? -1 : 1 }); const v = t > t23 ? 1 : 0; { const p = lisse([[700, 1260], [716, 1140], [960, 1140], [980, 1260]], true, .5); cel(c, p, '#A8703C', { dx: -10, dy: 0 }); ovale(c, 838, 1140, 126, 26, '#D9A066'); ovale(c, 838, 1140, 80, 15, '#C08A50'); } avec(c, { x: 838 + 10 * v * Math.sin(t * 70), y: 1016 - 10 * v * Math.abs(Math.sin(t * 34)), r: .1 * v * Math.sin(t * 60) }, () => { for (const q of [-1, 1]) { avec(c, { x: q * 62, y: -98, r: q * .6 }, () => { const p = new Path2D(); p.arc(0, 0, 38, Math.PI, 0); p.closePath(); cel(c, p, '#FFD93D', { dx: -4, dy: -5 }); }); trait(c, [[q * 60, 74], [q * 84, 112]], '#2B1D66', 16); } O.horloge(c, 0, 0, 98, { h: 11, m: 30, bord: '#EF3E52', col: '#2B1D66' }); if (v) for (const q of [-1, 1]) for (let i = 0; i < 3; i++) trait(c, courbe([[q * (130 + i * 26), -96 - i * 14], [q * (150 + i * 28), -50], [q * (130 + i * 26), 0 + i * 14]], 6), `rgba(255,255,255,${.9 - .25 * i})`, 9); }); fougere(c, 90, 1370, 1.2, '#1F6B5E', t); titre(c, '23 H 30', 540, 450, 220, { c1: CREME, c2: OR, sc: pop(t, t23, .4, elast), rot: -.03 }); }, { tr: 'gauche', trd: .4 });
-  bruit(b3 - .12, 'glisse'); bruit(b3 + .2, 'pasgeant', .6); bruit(t23, 'reveil', .9); bruit(t23 + .35, 'rugir', .8);
+  ambi(b3 - .12, 'jurassique'); bruit(b3 - .12, 'glisse'); bruit(b3 + .2, 'pasgeant', .6); bruit(t23, 'reveil', .9); bruit(t23 + .35, 'rugir', .8);
 
   // 11. Soyez patient
   const b4 = T.d('b4'), tco = T.m('b4', 'trop') - .08, tpa = T.m('b4', 'patient') - .1;
@@ -136,12 +136,12 @@ export default function (T) {
     if (!fat) { escargot(c, lerp(300, 420, clamp((t - tpa) / 1.2)), 1186, 1.1, t); }
     O.horloge(c, 280, 590, 146, { h: 11.6, m: (t * 60) % 60, bord: '#2B1D66', col: '#2B1D66' }); titre(c, 'PATIENCE…', 540, 380, 158, { c1: CREME, c2: OR, sc: pop(t, tpa, .4), max: 940, rot: -.03 });
   }, { tr: 'haut', trd: .4 });
-  bruit(b4 - .12, 'glisse'); bruit(b4 + .1, 'clavier', .7); for (let i = 0; i < 6; i++) bruit(b4 + .2 + i * .27, 'clic', .4); bruit(tpa, 'trombone', .8);
+  ambi(b4 - .12, 'bureau'); bruit(b4 - .12, 'glisse'); bruit(b4 + .1, 'clavier', .7); for (let i = 0; i < 6; i++) bruit(b4 + .2 + i * .27, 'clic', .4); bruit(tpa, 'ronfle', .9);
 
   // 12. Le prix à payer
   const c1 = T.d('c1'), tpr = T.m('c1', 'prix') - .08;
   S(c1 - .12, (c, u, d, t) => { fond(c, ['#1A0B2E', '#4A1B5E', '#8E2A5C']); rayons(c, 540, 820, 14, 'rgba(255,255,255,.05)', t * .4, 1700); avec(c, { x: 540, y: 330, r: .16 * Math.sin((t - c1) * 5) * Math.exp(-1.1 * (t - c1)) }, () => { trait(c, [[0, -400], [0, 110]], '#FFF3C4', 9); const p = new Path2D(); p.moveTo(0, 60); p.lineTo(330, 250); p.lineTo(330, 530); p.quadraticCurveTo(330, 570, 290, 570); p.lineTo(-290, 570); p.quadraticCurveTo(-330, 570, -330, 530); p.lineTo(-330, 250); p.closePath(); cel(c, p, CREME, { ombre: '#D9A94A', dx: -12, dy: -14 }); rond(c, 0, 148, 34, '#4A1B5E'); titre(c, 'LE PRIX', 0, 330, 150, { c1: '#EF3E52', bord: '#fff', relief: 0, ep: 0 }); titre(c, '???', 0, 516, 200, { c1: '#2B1D66', bord: '#fff', relief: 0, ep: 0, sc: 1 + .06 * osc(t, 3) }); }); mascotte(c, { x: 540, y: 1164, s: .76, t, humeur: 'inquiet', ly: -.8, ...T.parle(t), acc: q => acc.sueur(q, t), g: [-84, 70, 'moufle'], d: [84, 70, 'moufle'] }); }, { tr: 'bas', trd: .36 });
-  bruit(c1 - .12, 'glisse'); bruit(tpr, 'caisse', .9); bruit(tpr + .3, 'mystere', .6);
+  ambi(c1 - .12, 'sourd'); bruit(c1 - .12, 'glisse'); bruit(tpr, 'caisse', .9); bruit(tpr + .3, 'gronde', .6);
 
   // 13. Pile la bonne taille
   const c2 = T.d('c2'), tpi = T.m('c2', 'pile') - .06, tcac = T.m('c2', 'cacher') - .12, tce = T.m('c2', "C'est") - .1, tec = T.m('c2', 'éclipses') - .08, foules = (c, t) => { foule(c, t, 1206, '#0B0726', 1); };
@@ -151,30 +151,30 @@ export default function (T) {
     const g = pop(t, tpi, .35) * (1 - inv(t, tcac - .05, tcac + .1)); if (g > 0) { c.save(); c.globalAlpha = clamp(g); for (const y of [Y - R, Y + R]) trait(c, [[60, y], [1020, y]], '#fff', 8, { dash: [26, 20], off: -t * 60 }); c.restore(); texte(c, '=', 540, Y, 200 * g, '#fff', { bord: '#1b1030' }); }
     foules(c, t); titre(c, 'PILE', 540, 330, 150, { sc: pop(t, tpi, .35) * (1 - inv(t, tcac + .3, tcac + .5)) }); titre(c, 'LA BONNE TAILLE', 540, 460, 134, { c1: CREME, c2: OR, sc: pop(t, T.m('c2', 'bonne') - .06, .4) * (1 - inv(t, tcac + .3, tcac + .5)), max: 940 });
   }, { tr: 'gauche', trd: .4 });
-  bruit(c2 - .12, 'glisse'); bruit(tpi, 'pop', .8); bruit(tcac, 'descente', .7); bruit(tcac + .7, 'magie', 1);
+  ambi(c2 - .12, 'foule_jour'); bruit(c2 - .12, 'glisse'); bruit(tpi, 'pop', .8); bruit(tcac, 'retombe', .7); bruit(tcac + .7, 'verrou', 1);
   S(tce, (c, u, d, t) => { ciel(c, t, { cols: ['#0A0628', '#1B1148', '#6B3470'], s: 27, neb: 0 }); const z = 1 + .05 * clamp(u / d); couronne(c, 540, 800, 206 * z, t); foules(c, t); mascotte(c, { x: 540, y: 1180, s: .9, t, humeur: 'joie', ouv: .8, ly: -.9, acc: lunettesEclipse, g: [-128, -60 + 12 * osc(t, 2), 'ouverte'], d: [128, -60 - 12 * osc(t, 2), 'ouverte'] }); titre(c, 'ÉCLIPSE', 540, 356, 176, { sc: pop(t, tec, .38, elast) }); titre(c, 'TOTALE', 540, 500, 176, { c1: CREME, c2: OR, sc: pop(t, T.m('c2', 'totales') - .06, .38, elast) }); }, { tr: 'coupe' });
-  bruit(tec, 'choeur', .9); bruit(T.m('c2', 'totales') - .06, 'foule', .7);
+  ambi(tce, 'foule_nuit'); bruit(tec, 'stupeur', 1); bruit(T.m('c2', 'totales') - .06, 'acclame', .8);
 
   // 14. Trop loin, trop petite
   const c3 = T.d('c3'), tlo = T.m('c3', 'loin') - .06, tpt = T.m('c3', 'petite') - .4;
   S(c3 - .12, (c, u, d, t) => { const k = ioS(clamp((t - c3 - .2) / (tlo - c3))); fond(c, ['#3B1F6E', '#8E3F8A', '#F08A6B']); etoiles(c, t, 40, 29, 700, .6); rayons(c, 540, 810, 20, 'rgba(255,230,150,.1)', t * .3, 1800); const R = 226; lueur(c, 540, 810, 620, '#FFD27A', .9); rond(c, 540, 810, R + 16, '#FFB52E'); rond(c, 540, 810, R, '#FFE27A'); lueur(c, 540, 810, R * 1.7, '#fff', .5); const q = lerp(1, .74, k); avec(c, { x: 540, y: 810 }, () => lune(c, { x: 0, y: 0, s: R / 150 * q * 1.0, t, halo: 0, r: .03 * osc(t, 1.4), humeur: t > tlo ? 'triste' : 'inquiet', g: k > .6 ? [-196, -40 + 14 * osc(t, 3)] : undefined, d: k > .6 ? [196, -40 - 14 * osc(t, 3)] : undefined })); mascotte(c, { x: 170, y: 1190, s: .6, t, acc: lunettesEclipse, humeur: 'triste', lx: .6, ly: -.8, ...T.parle(t) }); titre(c, 'TROP LOIN…', 540, 420, 160, { sc: pop(t, tlo, .36) * (1 - inv(t, tpt - .05, tpt + .1)), max: 940 }); titre(c, 'TROP PETITE !', 540, 420, 150, { c1: CREME, c2: OR, sc: pop(t, tpt + .06, .4, elast), max: 940, rot: -.03 }); }, { tr: 'zoom', trd: .42 });
-  bruit(c3 - .12, 'whoosh', .8); bruit(c3 + .2, 'descente', .5); bruit(tpt + .06, 'trombone', .8);
+  ambi(c3 - .12, 'espace'); bruit(c3 - .12, 'whoosh', .8); bruit(c3 + .2, 'retombe', .6); bruit(tpt + .06, 'degonfle', .9);
 
   // 15. La dernière
   const c4 = T.d('c4'), t6 = T.m('c4', '600') - .08, tdr = T.m('c4', 'dernière') - .08, tfi = T.m('c4', 'totale') - .02;
   S(c4 - .12, (c, u, d, t) => { ciel(c, t, { cols: ['#0A0628', '#1B1148', '#6B3470'], s: 31, neb: 0 }); couronne(c, 540, 770, 186, t); const k = lerp(.34, 1, ioC(clamp((t - tfi) / .5))); { const o = 1 - k; if (o > .02) boite(c, -20, 1180, W + 40, 900, 0, '#5B2A1E'); if (o > .02) boite(c, -20, 1180, W + 40, 26, 0, '#8A4A2B'); } mascotte(c, { x: 540, y: 1096, s: .84, t, ombre: 1, humeur: t > tdr ? 'triste' : 'pense', ly: -.6, ...T.parle(t), d: t > tdr ? [128, -40 + 26 * osc(t, 1.8), 'ouverte'] : undefined }); rideau(c, k, t); if (k > .98) { c.save(); c.globalCompositeOperation = 'screen'; lueur(c, 540, 800, 560, '#FFF1C4', .5); c.restore(); titre(c, 'FIN', 540, 880, 330, { c1: CREME, c2: OR, sc: pop(t, tfi + .48, .35, elast) }); } titre(c, 'LA DERNIÈRE', 540, 420, 158, { c1: '#fff', c2: '#D9CCFF', sc: pop(t, tdr, .4, elast) * (1 - inv(t, tfi + .1, tfi + .3)), max: 940 }); etiquette(c, "Dans 600 millions d'années", 540, 540, 66, { fondc: OR, sc: pop(t, t6, .38) * (1 - inv(t, tfi + .1, tfi + .3)), rot: -.02 }); }, { tr: 'bas', trd: .42 });
-  bruit(c4 - .12, 'rideau', .8); bruit(t6, 'pop', .7); bruit(tdr, 'violon', .8); bruit(tfi, 'rideau', .9); bruit(tfi + .48, 'impact', .7);
+  ambi(c4 - .12, 'theatre'); bruit(c4 - .12, 'rideau', .8); bruit(t6, 'pop', .7); bruit(tdr, 'applaudit', .7); bruit(tfi, 'rideau', .9); bruit(tfi + .48, 'impact', .7);
 
   // 16. Pile au bon moment
   const d1 = T.d('d1'), tpb = T.m('d1', 'pile') - .06;
   S(d1 - .14, (c, u, d, t) => { ciel(c, t, { cols: ['#0A0628', '#241660', '#A24A78'], s: 33, neb: 0 }); couronne(c, 730, 640, 128, t); O.collines(c, 1180, { cols: ['#33246E', '#271A5A', '#1B1146'], deco: false }); avec(c, { x: 400, y: 1130 }, () => { for (const [a, b] of [[[-210, 100], [150, -30]], [[-170, -10], [170, 100]]]) trait(c, [a, b], '#C98A4A', 20); const p = lisse([[-230, -210], [-160, -60], [-30, 26], [170, 30], [170, 58], [-50, 60], [-200, -40], [-262, -196]], true, .7); cel(c, p, '#EF3E52', { dx: -4, dy: -8 }); }); mascotte(c, { x: 372, y: 1030 + 5 * osc(t, 1), s: 1.02, t, r: -.2, humeur: 'joie', ...T.parle(t), acc: lunettesEclipse, g: [-124, 30, 'moufle'], d: [150, 20, 'moufle'] }); avec(c, { x: 610, y: 1050, r: .06 }, () => { for (let i = 0; i < 12; i++) rond(c, -62 + (i % 6) * 25, -62 - (i / 6 | 0) * 22 + 5 * osc(t, 1.4, i * .2), 20, i % 2 ? '#FFF6DC' : '#FFE7A8'); const p = new Path2D(); p.moveTo(-84, -60); p.lineTo(84, -60); p.lineTo(62, 110); p.lineTo(-62, 110); p.closePath(); cel(c, p, '#fff', { ombre: '#D9C6D0', dx: -6, dy: 0 }); c.save(); c.clip(p); for (let i = -1; i < 3; i++) { c.fillStyle = '#EF3E52'; c.fillRect(-72 + i * 56, -60, 28, 180); } c.restore(); }); titre(c, 'PILE AU', 540, 330, 134, { sc: pop(t, tpb, .35) }); titre(c, 'BON MOMENT', 540, 468, 156, { c1: CREME, c2: OR, sc: pop(t, T.m('d1', 'bon') - .06, .4, elast), max: 940 }); }, { tr: 'haut', trd: .4 });
-  bruit(d1 - .14, 'whoosh', .7); bruit(tpb, 'pop', .7); bruit(T.m('d1', 'bon') - .06, 'tada', .7); bruit(d1 + .9, 'miam', .5);
+  ambi(d1 - .14, 'nuit'); bruit(d1 - .14, 'whoosh', .7); bruit(tpb, 'pop', .7); bruit(T.m('d1', 'bon') - .06, 'confettis', .9); bruit(d1 + .9, 'miam', .5);
 
   // 17. Regardez-la bien… et la valise revient
   const ct = T.d('cta'), tso = T.m('cta', 'soir') - .3, fin = T.duree;
   S(ct - .12, (c, u, d, t) => { ciel(c, t, { s: 35 }); rayons(c, 540, 700, 16, 'rgba(255,255,255,.05)', t * .2, 1800); O.collines(c, 1200, { cols: ['#4B3AA0', '#3A2C86', '#2A1F6B'], deco: true, t }); const k = pop(t, ct - .05, .45); lune(c, { x: 540, y: 640 + 10 * osc(t, .5), s: 1.5 * k, t, humeur: 'joie', ouv: t > tso ? .6 : .25, ly: .4, g: [-196, -80 + 26 * osc(t, 1.6)], d: [196, -80 - 26 * osc(t, 1.6)] }); mascotte(c, { x: 176, y: 1150, s: .74, t, humeur: 'joie', ly: -1, lx: .6, ouv: T.parle(t).ouv, v: T.parle(t).v, g: [-128, -30, 'ouverte'], d: [128, -30, 'ouverte'] }); O.abonne(c, 540, 978, 1.15, t, ct); }, { tr: 'gauche', trd: .4 });
-  bruit(ct - .12, 'glisse'); bruit(ct, 'pop', .8); bruit(ct + .75, 'clic', 1); bruit(ct + .8, 'cloche', .5);
-  S(fin - .36, c => depart(c, 0, 1, 0), { tr: 'haut', trd: .34 }); bruit(fin - .36, 'whoosh', .7);
+  bruit(ct - .12, 'glisse'); bruit(ct, 'pop', .8); bruit(ct + .75, 'clic', 1);
+  S(fin - .36, c => depart(c, 0, 1, 0), { tr: 'haut', trd: .34 }); ambi(fin - .36, 'espace'); bruit(fin - .36, 'whoosh', .7);
 
-  return { scenes: s, accent: LILAS, chocs: [[T.m('b1', 'tout') - .06, 16, .3], [t23, 14, .5]], sons: son, cache: ['sig'], musique: { style: 'lune', ton: 'F', bpm: 84, coupes: [[c1 - .1, c1 + 1.25], [tcac + .35, tcac + .85]] } };
+  return { scenes: s, accent: LILAS, chocs: [[T.m('b1', 'tout') - .06, 16, .3], [t23, 14, .5]], sons: son, cache: ['sig'], ambiances: lieux };
 }

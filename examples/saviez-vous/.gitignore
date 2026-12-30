@@ -1,7 +1,7 @@
 node_modules/
 build/
 modeles/
-vsco-2-ce/
+sons/
 __pycache__/
 *.wav
 *.mp4

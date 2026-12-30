@@ -22,7 +22,7 @@ function cube(c, ox, oy, e, o = {}) {
 }
 
 export default function (T) {
-  const s = [], S = (de, f, o = {}) => s.push({ de, f, ...o }), son = [], bruit = (t, n, g = 1) => son.push({ t: +t.toFixed(3), s: n, g });
+  const s = [], S = (de, f, o = {}) => s.push({ de, f, ...o }), son = [], bruit = (t, n, g = 1) => son.push({ t: +t.toFixed(3), s: n, g }), lieux = [], ambi = (t, n) => lieux.push({ t: +t.toFixed(3), s: n });
   const tb = T.m('h2', '500') + .1, t100 = T.m('h3', '100');
 
   // 1. Le nuage-ballon… qui pèse 500 tonnes
@@ -41,7 +41,7 @@ export default function (T) {
     if (!apres) { const a = 1 - inv(t, tb - .22, tb - .1), z = 1 + .014 * osc(t, .9); titre(c, 'COMBIEN PÈSE', 540, 356, 128, { sc: z, a, rot: -.02 }); titre(c, 'CE NUAGE ?', 540, 492, 152, { c1: '#FFE95C', c2: '#FF9417', sc: z, a, rot: -.02 }); }
     if (apres) { const k = pop(t, tb, .34, elast), z = 1 + .03 * (t - tb); titre(c, '500', 540, 500, 330, { c1: '#FFE95C', c2: '#FF9417', sc: k * z, rot: -.04 }); titre(c, 'TONNES', 540, 690, 190, { c1: '#ffffff', c2: '#FFE9A8', sc: pop(t, T.m('h2', 'tonnes') - .04, .34) * z, rot: -.04 }); }
   };
-  S(0, ouverture); bruit(tb - .25, 'chute', .7); bruit(tb, 'boum', 1.15); bruit(tb + .02, 'debris', .6); bruit(T.m('h1', 'léger'), 'plume', .5);
+  S(0, ouverture); ambi(0, 'prairie'); bruit(tb - .25, 'chute', .7); bruit(tb, 'boum', 1.15); bruit(tb + .02, 'debris', .6); bruit(T.m('h1', 'léger'), 'souffle_grave', .6);
 
   // 2. Cent éléphants
   const rangs = [11, 11, 11, 10, 10, 10, 9, 8, 7, 6, 5, 2], places = []; rangs.forEach((n, r) => { for (let i = 0; i < n; i++) places.push([540 + (i - (n - 1) / 2) * 61, 800 - r * 45, r]); });
@@ -58,11 +58,11 @@ export default function (T) {
     const tr = 4 * Math.sin(t * 60) * plein; mascotte(c, { x: 540 + tr, y: 1262, s: .52, t, ly: -1, humeur: 'inquiet', ...T.parle(t), d: [104, -30], g: [-134, 40], dos: q => { trait(q, [[104, -20], [104, -250]], '#7a4a2a', 12); } });
     avec(c, { x: 540 + tr + 54, y: 1132, s: .62 }, () => { const p = new B.Path2D(); p.moveTo(-150, 6); p.bezierCurveTo(-140, -112, 140, -112, 150, 6); for (let i = 0; i < 4; i++) p.quadraticCurveTo(112 - i * 75, -26, 75 - i * 75, 6); p.closePath(); B.cel(c, p, '#FF5D73', { dx: -6, dy: -8 }); });
   }, { tr: 'haut', trd: .4 });
-  bruit(d3, 'glisse'); for (let i = 0; i < 12; i++) bruit(t100 - .1 + i * .092, 'pop', .35 + i * .03); bruit(t100 + .95, 'elephant', .55);
+  ambi(d3, 'prairie_vent'); bruit(d3, 'glisse'); for (let i = 0; i < 12; i++) bruit(t100 - .1 + i * .092, 'pop', .35 + i * .03); bruit(t100 + .95, 'elephant', .55);
 
   // 3. Signature
   S(T.d('sig') - .1, (c, u, d, t) => signature(c, u, d, t, { fonds: ['#1E88E5', '#42A5F5'], rayon: 'rgba(255,255,255,.16)', deco: (q, v, tt) => { nuage(q, 150, 420, .5, { t: tt }); nuage(q, 930, 1330, .55, { t: tt + 2 }); } }), { tr: 'iris', coul: '#FFD93D', trd: .36 });
-  bruit(T.d('sig') - .1, 'jingle', .9);
+  ambi(T.d('sig') - .1, 'altitude'); bruit(T.d('sig') - .1, 'signature', .9);
 
   // 4. Le plan : 1 km × 1 km × 1 km
   const a2 = T.d('a2');
@@ -92,7 +92,7 @@ export default function (T) {
     if (g > 0) { O.fleche(c, [[330, 500], [430, 560], [560, 800]], inv(t, tg + .05, tg + .4), '#1b1030', 13, 32); titre(c, '0,5 g', 300, 480, 190, { c1: '#FFE95C', c2: '#FFA41F', sc: g, rot: -.06 }); }
     const rien = t > T.m('a3', 'Presque') - .05; mascotte(c, { x: 176, y: 1108, s: .84, t, lx: .9, ly: -.3, humeur: rien ? 'blase' : 'pense', ombre: 1, ...T.parle(t), d: rien ? [138, -14, 'ouverte', .5] : [132, -30, 'doigt', .7], g: rien ? [-138, -14, 'ouverte', -.5] : undefined, r: rien ? .05 * osc(t, 1) : 0 });
   }, { tr: 'zoom', trd: .42 });
-  bruit(a3 - .12, 'whoosh'); bruit(tg - .05, 'goutte', 1); bruit(T.m('a3', 'Presque'), 'trombone', .55);
+  bruit(a3 - .12, 'whoosh'); bruit(tg - .05, 'goutte', 1); bruit(T.m('a3', 'Presque'), 'degonfle', .8);
 
   // 6. × 1 milliard = une piscine de 25 m
   const a4 = T.d('a4'), te = T.m('a4', 'Et');
@@ -108,7 +108,7 @@ export default function (T) {
       mascotte(c, { x: P0(X * .52, Y * .5, 0)[0], y: P0(X * .52, Y * .5, 0)[1] - 34 + 7 * osc(t, .8), s: .56, t, humeur: 'fier', ...T.parle(t), acc: acc.lunettesSoleil, r: .08 * osc(t, .5) }); const bou = P0(X * .52, Y * .5, 0); c.strokeStyle = '#fff'; c.lineWidth = 30; c.beginPath(); c.ellipse(bou[0], bou[1] + 6 * osc(t, .8), 86, 34, 0, -.25, Math.PI + .25); c.stroke(); c.strokeStyle = '#FF4D5E'; c.setLineDash([42, 42]); c.beginPath(); c.ellipse(bou[0], bou[1] + 6 * osc(t, .8), 86, 34, 0, -.25, Math.PI + .25); c.stroke(); c.setLineDash([]); });
       titre(c, '= 500 T', 540, 480, 230, { c1: '#FFE95C', c2: '#FF9417', sc: pop(t, T.m('a4', '500') - .05, .4, elast) }); }
   }, { tr: 'coupe' });
-  bruit(a4 - .05, 'montee', .8); bruit(te - .05, 'plouf', 1); bruit(T.m('a4', '500') - .05, 'impact', .7);
+  ambi(a4 - .08, 'piscine'); bruit(a4 - .05, 'compteur', .9); bruit(te - .05, 'plouf', 1); bruit(T.m('a4', '500') - .05, 'impact', .7);
 
   // 7. Le monstre : cumulonimbus
   const a5 = T.d('a5'), tm = T.m('a5', 'million'), tg5 = T.m('a5', 'Un', 1);
@@ -120,14 +120,14 @@ export default function (T) {
     if (t > tm - .1) { titre(c, '1 MILLION', 540, 400, 200, { c1: '#FFF27A', c2: '#FFB02E', sc: pop(t, tm - .05, .4, elast), max: 1000 }); titre(c, 'DE TONNES', 540, 530, 116, { sc: pop(t, tm + .15, .3) }); }
     if (fl > 0) { c.fillStyle = `rgba(230,238,255,${fl * .42})`; c.fillRect(-100, -100, W + 200, H + 200); }
   }, { tr: 'droite', trd: .4 });
-  bruit(a5 - .12, 'glisse'); bruit(tg5 - .2, 'vent', .9); bruit(tm, 'tonnerre', 1.1);
+  ambi(a5 - .12, 'orage'); bruit(a5 - .12, 'glisse'); bruit(tg5 - .2, 'vent', .9); bruit(tm, 'tonnerre', 1.1);
 
   // 8. Pourquoi il ne tombe pas ?
   S(T.d('b1') - .12, (c, u, d, t) => {
     ciel(c, t, 1420, { cols: ['#2F8FE8', '#8FD0F8', '#FFF0CF'] }); const cl = 1 + .02 * osc(t, 2.4), y = 540 + 60 * ioC(clamp(u / d)) + 6 * Math.sin(t * 34) * clamp(u / d); trait(c, [[540, -60], [540, y - 170]], '#fff', 6); avec(c, { x: 540, y, r: .035 * osc(t, .7), s: cl }, () => { nuage(c, 0, 0, 1.38, { t, base: '#B7C5E2', ombre: '#6C7EA8', reflet: '#E9EFFB' }); O.visageNuage(c, 0, 0, 1.3, t, { humeur: 'dur' }); }); B.ombreSol(c, 540, 1300, 420, 46, .3); etiquette(c, '500 t', 540, y + 205, 84, { fondc: '#FF5D73', coul: '#fff', rot: .035 * osc(t, .7) });
     mascotte(c, { x: 540, y: 1196, s: .84, t, ly: -1, humeur: 'inquiet', ombre: 1, ...T.parle(t), acc: acc.gaulois, g: [-128, -26 + 6 * Math.sin(t * 30), 'ouverte', -.3], d: [128, -26 - 6 * Math.sin(t * 30), 'ouverte', .3] }); for (let i = 0; i < 3; i++) texte(c, '?', [215, 870, 800][i], [1110, 1090, 930][i] + 12 * osc(t, .6, i * .3), [130, 160, 90][i], '#fff', { bord: '#1b1030', r: [-.25, .2, .1][i], s: pop(t, T.m('b1', 'pourquoi') + i * .14, .35) });
   }, { tr: 'bas', trd: .4 });
-  bruit(T.d('b1') - .12, 'glisse'); for (let i = 0; i < 3; i++) bruit(T.m('b1', 'pourquoi') + i * .14, 'pop', .5);
+  ambi(T.d('b1') - .12, 'prairie_vent'); bruit(T.d('b1') - .12, 'glisse'); for (let i = 0; i < 3; i++) bruit(T.m('b1', 'pourquoi') + i * .14, 'pop', .5);
 
   // 9. Des gouttelettes plus fines qu'un cheveu
   const b2 = T.d('b2'), tc = T.m('b2', 'découpée'), th = T.m('b2', 'bien');
@@ -138,7 +138,7 @@ export default function (T) {
     if (loupe > 0) { const R = 430 * loupe, x = 540, y = 760; c.save(); c.beginPath(); c.arc(x, y, R, 0, TAU); c.clip(); fond(c, ['#D9F3FF', '#A6DDFA']); const hx = lerp(-500, 0, outC(clamp((t - th) / .5))); avec(c, { x: x + 120 + hx, y, r: .42 }, () => { c.fillStyle = B.degrade(c, ['#5B3420', '#A86A41', '#7C4A2C', '#4A2917'], -112, 0, 112, 0); c.fillRect(-112, -700, 224, 1400); c.strokeStyle = 'rgba(40,18,8,.35)'; c.lineWidth = 6; for (let i = -9; i < 10; i++) { c.beginPath(); c.moveTo(-112, i * 74); c.quadraticCurveTo(0, i * 74 + 44, 112, i * 74 + (i % 2) * 12); c.stroke(); } }); for (let i = 0; i < 9; i++) O.goutte(c, x - 330 + (i % 3) * 122 + 40 * rnd(i, 5) + 10 * osc(t, .3, i * .2), y - 250 + Math.floor(i / 3) * 190 + 50 * rnd(i, 6) + 12 * osc(t, .35, i * .31), 32, { visage: 1, t: t + i }); c.restore();
       c.strokeStyle = '#1b1030'; c.lineWidth = 40; c.beginPath(); c.arc(x, y, R, 0, TAU); c.stroke(); c.strokeStyle = '#FFD93D'; c.lineWidth = 24; c.stroke(); if (loupe > .9) { etiquette(c, 'Un cheveu', 760, 520, 58, { fondc: '#5B3420', coul: '#fff', sc: pop(t, T.m('b2', 'cheveu') - .3, .35), rot: .06 }); etiquette(c, 'Une gouttelette', 330, 1130, 54, { fondc: '#1C7CCB', coul: '#fff', sc: pop(t, th + .1, .35), rot: -.05 }); } }
   }, { tr: 'zoom', trd: .4 });
-  bruit(b2 - .1, 'whoosh'); bruit(tc - .1, 'coupe', .8); bruit(tc + .08, 'bulles', .9); bruit(th - .35, 'whoosh', .6);
+  ambi(b2 - .1, 'bruine'); bruit(b2 - .1, 'whoosh'); bruit(tc - .1, 'coupe', .8); bruit(tc + .08, 'bulles', .9); bruit(th - .35, 'whoosh', .6);
 
   // 10. L'air chaud les fait remonter
   const b3 = T.d('b3'), tch = T.m('b3', 'courant');
@@ -147,7 +147,7 @@ export default function (T) {
     if (k > 0) for (let i = 0; i < 6; i++) { const x = 130 + i * 164, L = [], v = (t * .9 + i * .37) % 1; for (let j = 0; j <= 8; j++) L.push([x + 26 * Math.sin(j * .9 + t * 4 + i), 1370 - j * 86 * k - v * 200]); c.save(); c.globalAlpha = k * .85 * Math.sin(Math.PI * v); O.fleche(c, L, 1, '#FF6B3D', 22, 48); c.restore(); }
     for (let i = 0; i < 13; i++) { const x = [150, 420, 700, 930, 280, 560, 830, 130, 400, 690, 940, 260, 540][i], y0 = [560, 400, 520, 380, 760, 690, 700, 960, 930, 960, 930, 1120, 1130][i] - 60, desc = (t - b3) * 44, mont = k * 60 + Math.max(0, t - tch - .2) ** 1.6 * 230 * k, y = y0 + desc - mont, r = 38 + 16 * rnd(i, 3), b = osc(t, .4, i * .21); avec(c, { x: x + 20 * b, y, r: .16 * b }, () => { if (k < .5) { c.globalAlpha = 1 - k * 2; const p = new B.Path2D(); p.moveTo(-r * 1.35, -r * 1.7); p.bezierCurveTo(-r * 1.2, -r * 3.2, r * 1.2, -r * 3.2, r * 1.35, -r * 1.7); p.quadraticCurveTo(0, -r * 2.25, -r * 1.35, -r * 1.7); p.closePath(); B.cel(c, p, ['#FF5D73', '#FFD93D', '#8B5CF6', '#3DDBD9'][i % 4], { dx: -4, dy: -5 }); trait(c, [[-r * 1.3, -r * 1.7], [0, -r * .8], [r * 1.3, -r * 1.7]], '#fff', 3.5); c.globalAlpha = 1; } O.goutte(c, 0, 0, r, { visage: 1, t: t + i, ouv: k > .5 ? .8 : 0 }); }); }
   }, { tr: 'haut', trd: .4 });
-  bruit(b3 - .12, 'glisse'); bruit(tch, 'vent', 1); bruit(tch + .3, 'youpi', .5);
+  ambi(b3 - .12, 'prairie_vent'); bruit(b3 - .12, 'glisse'); bruit(tch, 'vent', 1); bruit(tch + .3, 'elan', .8);
 
   // 11. Un million de gouttelettes → une goutte
   const c1 = T.d('c1'), t1m = T.m('c1', 'million');
@@ -155,7 +155,7 @@ export default function (T) {
     fond(c, ['#0A2A66', '#1453A6', '#2E8FD8']); rayons(c, 540, 800, 20, 'rgba(160,220,255,.08)', -t * .3, 1900); const k = clamp((t - c1 - .3) / (t1m + .35 - c1 - .3)), R = lerp(26, 235, ioS(k)) * (1 + .05 * amorti(t, t1m + .35, 3, 4));
     for (let i = 0; i < 420; i++) { const ph = rnd(i, 1), v = (ph + t * .42) % 1, a = rnd(i, 2) * TAU + t * 1.1 + v * 3, r = lerp(980, R * .7, v ** .8); if (k >= 1 && v < .55) continue; c.globalAlpha = Math.min(1, v * 4) * .9; rond(c, 540 + Math.cos(a) * r, 800 + Math.sin(a) * r, 5 + 8 * rnd(i, 3), i % 3 ? '#8AD8FF' : '#E2F6FF'); } c.globalAlpha = 1; lueur(c, 540, 800, R * 2.4, '#7FD4FF', .6); O.goutte(c, 540, 800, R, { visage: 1, t, ouv: k >= 1 ? .8 : .15 }); titre(c, nombre(10 ** (6 * k)), 540, 430, 172, { c1: '#fff', c2: '#BFE8FF', max: 940, sc: 1 + .1 * puls(t, t1m + .3, .3) }); texte(c, 'gouttelettes', 540, 500, 62, '#FFE27A'); if (k >= 1) titre(c, '= 1 goutte', 540, 1190, 120, { c1: '#FFE95C', c2: '#FFA41F', sc: pop(t, t1m + .38, .35) });
   }, { tr: 'iris', iris: [540, 800], coul: '#8AD8FF', trd: .42 });
-  bruit(c1 - .1, 'whoosh', .7); bruit(c1 + .2, 'montee', .7); bruit(t1m + .35, 'goutte', 1.2);
+  ambi(c1 - .1, 'averse'); bruit(c1 - .1, 'whoosh', .7); bruit(c1 + .2, 'compteur', .8); bruit(t1m + .35, 'goutte', 1.2);
 
   // 12. La larme : FAUX !
   const tf = T.m('c2', 'ça') + .02;
@@ -163,7 +163,7 @@ export default function (T) {
     fond(c, ['#5A2A9C', '#8E4FD6', '#5A2A9C']); c.save(); c.globalCompositeOperation = 'screen'; for (const q of [-1, 1]) { c.fillStyle = B.degrade(c, ['rgba(255,240,190,.5)', 'rgba(255,240,190,0)'], 0, 0, 0, 1300); c.beginPath(); c.moveTo(540 + q * 420, -60); c.lineTo(540 - 330, 1230); c.lineTo(540 + 330, 1230); c.closePath(); c.fill(); } c.restore(); ovale(c, 540, 1190, 340, 74, '#3B1670'); ovale(c, 540, 1168, 340, 74, '#FFD93D'); ovale(c, 540, 1160, 300, 58, '#FFE99A');
     const ap = t > tf; O.goutte(c, 540 + (ap ? 8 * amorti(t, tf, 9, 5) * 3 : 0), 900 + 6 * osc(t, .6), 215 * pop(t, T.d('c2') - .06, .45), { larme: 1, visage: 1, t, col: '#4CC1FA', humeur: ap ? 'peur' : 'zen' }); if (!ap) for (let i = 0; i < 7; i++) B.etoile(c, 540 + Math.cos(i * 2.2) * 350, 760 + Math.sin(i * 1.7) * 330, 30 * Math.abs(osc(t, .8, i * .17)), '#fff', 4, .2); O.tampon(c, 'FAUX !', 540, 830, 220, t, tf);
   }, { tr: 'gauche', trd: .38 });
-  bruit(T.d('c2') - .1, 'glisse'); bruit(tf + .13, 'tampon', 1.1); bruit(tf + .2, 'buzz', .6);
+  ambi(T.d('c2') - .1, 'theatre'); bruit(T.d('c2') - .1, 'glisse'); bruit(tf + .13, 'tampon', 1.1); bruit(tf + .2, 'buzz', .6);
 
   // 13. La vraie forme… un burger
   const c3 = T.d('c3'), tb4 = T.m('c4', 'pain') - .02;
@@ -172,7 +172,7 @@ export default function (T) {
     if (!ap) { const a0 = T.m('c3', 'air'); for (let i = 0; i < 5; i++) { const x = 540 + (i - 2) * 118, q = inv(t, a0 - .1 + i * .05, a0 + .3 + i * .05), y = 1240 - 26 * osc(t, 2, i * .2); if (q > 0) O.fleche(c, [[x, y], [x, y - 60], [x + (i - 2) * 12, y - 150]], q, '#fff', 22, 50); } O.goutte(c, 540 + 5 * Math.sin(t * 40), 800 + 8 * osc(t, 1.3), 250, { larme: .0, pain: pl, visage: 1, t, humeur: pl > .3 ? 'peur' : 'zen', ouv: .3 }); if (t < T.m('c3', 'air') + .1) etiquette(c, 'Selon la NASA', 540, 420, 74, { sc: pop(t, c3, .35) }); }
     else { const k = clamp((t - tb4) / .5); O.burger(c, 540, 850 + 10 * osc(t, 1), 2.35 * (1 + .1 * amorti(t, tb4 + .5, 3, 5)), { t, ass: lerp(.55, 1, k), ouv: .7, r: .04 * osc(t, .9) }); titre(c, 'UN BURGER ?!', 540, 440, 160, { c1: '#fff', c2: '#FFF0B8', sc: pop(t, T.m('c4', 'burger') - .06, .4, elast), rot: -.05, max: 960 }); B.confettis(c, t, tb4 + .3, 540, 800, 60, { cols: ['#5BBE4B', '#F0523D', '#FFF6DC', '#FFD93D'] }); if (t < tb4 + .14) { c.fillStyle = `rgba(255,255,255,${1 - (t - tb4) / .14})`; c.fillRect(-100, -100, W + 200, H + 200); } mascotte(c, { x: 178, y: 1190, s: .68, t, lx: .8, ly: -.7, humeur: 'fou', excl: 1, ouv: .9, v: 'o', g: [-120, -60, 'ouverte'], d: [130, -60, 'ouverte'] }); }
   }, { tr: 'haut', trd: .34 });
-  bruit(c3 - .1, 'chute', .5); bruit(T.m('c3', 'aplatit'), 'etire', .7); bruit(tb4, 'tada', 1);
+  ambi(c3 - .1, 'chute_libre'); bruit(c3 - .1, 'chute', .5); bruit(T.m('c3', 'aplatit'), 'etire', .7); bruit(tb4, 'pop', .5); bruit(tb4 + .85, 'poele', .55);
 
   // 14. Pluie de burgers et éléphants volants
   const d1 = T.d('d1'), tv = T.m('d2', 'lâchés'), tbg = T.m('d2', 'burgers');
@@ -183,7 +183,7 @@ export default function (T) {
     if (haut > 0) for (const [x, y, z, sg, v] of [[700, 400, 1.3, 1, .9], [270, 690, 1.5, 1, 1.1], [760, 960, 1.25, -1, 1]]) elephant(c, { x: x + 30 * osc(t, .3, x) + (sg * 26) * (t - tv), y: y - (1 - outB(clamp((t - tv + .1) / .6 * v))) * 900 + 26 * osc(t, .8, x), s: z, t: t + x, vol: 1, sens: sg, trompe: 1, r: -.08 * sg });
     if (haut < .9) avec(c, { y: haut * 900 }, () => { const j = -30 * puls(t, tbg - .1, .25); mascotte(c, { x: 500, y: 1130 + j, s: .92, t, ly: -.8, humeur: t > tbg - .2 ? 'surpris' : 'joie', excl: t > tbg - .2 ? 1 : 0, ombre: 1, ...T.parle(t), d: [112, -6] }); trait(c, [[606, 1130 + j], [606, 760 + j]], '#7a4a2a', 13); avec(c, { x: 606, y: 790 + j, s: 1.5 }, () => { const p = new B.Path2D(); p.moveTo(-170, 6); p.bezierCurveTo(-158, -126, 158, -126, 170, 6); for (let i = 0; i < 4; i++) p.quadraticCurveTo(127 - i * 85, -28, 85 - i * 85, 6); p.closePath(); B.cel(c, p, '#FF5D73', { dx: -6, dy: -9 }); }); });
   }, { tr: 'gauche', trd: .4 });
-  bruit(d1 - .1, 'glisse'); bruit(d1 + .1, 'pluie', .7); for (let i = 0; i < 6; i++) bruit(tbg - .1 + i * .22, 'ploc', .6); bruit(tv, 'elephant', .8);
+  ambi(d1 - .1, 'averse'); bruit(d1 - .1, 'glisse'); bruit(d1 + .1, 'pluie', .7); for (let i = 0; i < 6; i++) bruit(tbg - .1 + i * .22, 'ploc', .6); bruit(tv, 'elephant', .8);
 
   // 15. Appel à l'action, puis on lève les yeux : retour à la première image
   const ct = T.d('cta'), tl = T.m('cta', 'levez') - .1;
@@ -191,7 +191,7 @@ export default function (T) {
     const k = ioC(clamp((t - tl) / (T.duree - tl - .06))); avec(c, { y: 1500 * k }, () => { fond(c, ['#D9F1FF', '#FFF0CF']); O.collines(c, 900, { t }); const p = T.parle(t); mascotte(c, { x: 540, y: 1100, s: 1.15, t, humeur: 'joie', ombre: 1, ly: t > tl - .15 ? -1 : -.1, ...p, d: [140, -70 + 14 * osc(t, 1.6), t > tl - .3 ? 'doigt' : 'ouverte', .1], excl: t > tl - .15 ? 1 : 0 }); O.abonne(c, 540, 560, 1.1, t, ct); });
     if (k > 0) { c.save(); c.translate(0, -1920 * (1 - k)); c.beginPath(); c.rect(-100, -100, W + 200, H + 100); c.clip(); ouverture(c, 0, 1, 0); c.restore(); }
   }, { tr: 'bas', trd: .4 });
-  bruit(ct - .12, 'glisse'); bruit(ct + .75, 'clochette', .9); bruit(tl, 'montee', .5);
+  ambi(ct - .12, 'apres_pluie'); ambi(tl + .3, 'prairie'); bruit(ct - .12, 'glisse'); bruit(ct + .75, 'clic', 1); bruit(tl, 'elan', .7);
 
-  return { scenes: s, accent: '#FFD93D', chocs: [[tb, 44, .6], [t100 + .95, 14, .3], [T.m('a4', '500'), 16, .3], [tm, 26, .5], [tf + .14, 24, .35]], sons: son, ysub: t => t > d3 && t < T.d('sig') - .1 ? 1400 : 1375, cache: ['sig'], musique: { style: 'malice', ton: 'G', bpm: 112, coupes: [[tb - .3, tb + .5], [tb4 - .45, tb4]] } };
+  return { scenes: s, accent: '#FFD93D', chocs: [[tb, 44, .6], [t100 + .95, 14, .3], [T.m('a4', '500'), 16, .3], [tm, 26, .5], [tf + .14, 24, .35]], sons: son, ysub: t => t > d3 && t < T.d('sig') - .1 ? 1400 : 1375, cache: ['sig'], ambiances: lieux };
 }
